@@ -1194,3 +1194,17 @@ body { background:hsl(var(--radio-canvas)); }
   .radio-promo-slider__pagination button.is-active{width:27px}
 }
 @media(prefers-reduced-motion:reduce){.radio-promo-slider__content{animation:none!important}}
+
+
+/* Slides de imagem: preencher toda a área do banner sem sobreposição de textos. */
+.radio-slider{position:relative!important;width:100%!important;aspect-ratio:16/5!important;min-height:250px!important;max-height:500px!important;overflow:hidden!important;background:#071d3c!important}
+.radio-slider>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+.radio-slider__arrow{position:absolute;z-index:4;top:50%;display:grid;place-items:center;width:42px;height:42px;transform:translateY(-50%);border:0;border-radius:50%;background:#061b3c99;color:#fff}
+.radio-slider__arrow--prev{left:1rem}.radio-slider__arrow--next{right:1rem}
+.radio-slider__pagination{position:absolute;z-index:4;left:50%;bottom:1rem;display:flex;gap:.4rem;transform:translateX(-50%)}
+.radio-slider__pagination button{width:22px;height:4px;padding:0;border:0;border-radius:4px;background:#ffffff80}
+.radio-slider__pagination button.is-active{width:42px;background:#ffc52f}
+@media(max-width:767px){.radio-slider{aspect-ratio:16/7!important;min-height:190px!important;max-height:270px!important}}
+/* Tema especial de Natal escolhido no painel. */
+.radio-promo-slider--holiday .radio-promo-slider__art{background:radial-gradient(circle at 78% 25%,#b52b3c 0,transparent 32%),linear-gradient(110deg,#092b45 0%,#145b58 56%,#a32236 100%)}
+.radio-promo-slider--holiday .radio-promo-slider__signature{background:#c92336;color:#fff}
