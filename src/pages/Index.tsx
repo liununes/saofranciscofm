@@ -67,7 +67,10 @@ const Index = () => {
 
   return (
     <div className="radio-page min-h-screen" style={bgStyle}>
-      <RadioHeader />
+      <div className="radio-sticky-shell">
+        {config.visibilidade_player && <div id="programacao"><RadioPlayer /></div>}
+        <RadioHeader />
+      </div>
 
       {/* Google Ads - Topo */}
       {config.ads_topo_ativo && config.ads_topo_codigo && (
@@ -80,10 +83,8 @@ const Index = () => {
       {/* Telefone - posição topo */}
       <PhoneContact position="topo" variant="bar" />
 
-      {config.visibilidade_player && <div id="programacao"><RadioPlayer /></div>}
-
-      {/* Slider logo abaixo do player */}
-      {config.visibilidade_slides && <div className="container mx-auto px-4 pt-4"><ImageSlider /></div>}
+      {/* Slide em largura total logo abaixo do topo fixo */}
+      {config.visibilidade_slides && <div className="radio-slider-bleed"><ImageSlider /></div>}
 
 
       <DynamicModules />
