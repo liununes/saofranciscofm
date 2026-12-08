@@ -1187,18 +1187,18 @@ const AdminPanel = () => {
   );
 
   const DEFAULT_CHRISTMAS_MESSAGES = [
-    { id: 'natal-1', eyebrow: 'PAZ E ESPERANÇA', title: 'FELIZ NATAL', active: true },
-    { id: 'natal-2', eyebrow: 'AMOR E UNIÃO', title: 'FELIZ NATAL', active: true },
-    { id: 'natal-3', eyebrow: 'FÉ E GRATIDÃO', title: 'FELIZ NATAL', active: true },
-    { id: 'natal-4', eyebrow: 'ALEGRIA EM FAMÍLIA', title: 'FELIZ NATAL', active: true },
-    { id: 'natal-5', eyebrow: 'TEMPO DE RENOVAR', title: 'FELIZ NATAL', active: true },
+    { id: 'natal-1', eyebrow: 'PAZ E ESPERANÇA', title: 'Que a luz do Natal renove a esperança em cada coração.', description: 'Que a paz encontre espaço em nossos lares e que o amor seja o maior presente compartilhado.', active: true },
+    { id: 'natal-2', eyebrow: 'AMOR E UNIÃO', title: 'O verdadeiro sentido do Natal está em estar presente.', description: 'Mais do que presentes, que possamos oferecer carinho, compreensão e tempo a quem amamos.', active: true },
+    { id: 'natal-3', eyebrow: 'FÉ E GRATIDÃO', title: 'Que a fé seja a luz que ilumina novos caminhos.', description: 'Que a gratidão pelas pequenas bênçãos transforme este Natal em um momento de paz e renovação.', active: true },
+    { id: 'natal-4', eyebrow: 'ALEGRIA EM FAMÍLIA', title: 'Que nunca faltem motivos para reunir quem faz bem.', description: 'São os gestos simples, os abraços sinceros e a união que tornam esta época inesquecível.', active: true },
+    { id: 'natal-5', eyebrow: 'TEMPO DE RENOVAR', title: 'Natal é tempo de espalhar bondade e recomeçar.', description: 'Que a mensagem de amor desta data permaneça viva em nossas atitudes durante todo o ano.', active: true },
   ];
   const DEFAULT_NEWYEAR_MESSAGES = [
-    { id: 'ano-novo-1', eyebrow: 'NOVOS SONHOS', title: 'FELIZ ANO NOVO', active: true },
-    { id: 'ano-novo-2', eyebrow: 'NOVAS CONQUISTAS', title: 'FELIZ ANO NOVO', active: true },
-    { id: 'ano-novo-3', eyebrow: 'PAZ E PROSPERIDADE', title: 'FELIZ ANO NOVO', active: true },
-    { id: 'ano-novo-4', eyebrow: 'ESPERANÇA RENOVADA', title: 'FELIZ ANO NOVO', active: true },
-    { id: 'ano-novo-5', eyebrow: 'UM NOVO COMEÇO', title: 'FELIZ ANO NOVO', active: true },
+    { id: 'ano-novo-1', eyebrow: 'NOVOS SONHOS', title: 'Que o novo ano traga coragem para realizar novos sonhos.', description: 'Que cada dia seja uma oportunidade de recomeçar com fé, esperança e determinação.', active: true },
+    { id: 'ano-novo-2', eyebrow: 'NOVAS CONQUISTAS', title: 'Um novo ciclo começa com a força de acreditar.', description: 'Que os desafios se transformem em aprendizado e cada conquista seja motivo de gratidão.', active: true },
+    { id: 'ano-novo-3', eyebrow: 'PAZ E PROSPERIDADE', title: 'Que a paz seja presença constante em todos os lares.', description: 'Desejamos um ano de saúde, união, trabalho digno e prosperidade compartilhada.', active: true },
+    { id: 'ano-novo-4', eyebrow: 'ESPERANÇA RENOVADA', title: 'Todo amanhecer carrega a possibilidade de fazer diferente.', description: 'Que a esperança renove as forças e nos inspire a construir dias melhores, juntos.', active: true },
+    { id: 'ano-novo-5', eyebrow: 'UM NOVO COMEÇO', title: 'Que o futuro encontre em nós disposição para fazer o bem.', description: 'Que seja um ano de escolhas conscientes, gestos generosos e motivos verdadeiros para sorrir.', active: true },
   ];
   const THEME_DEFINITIONS = [
     { id: 'christmas', label: 'Natal', description: 'Feliz Natal, paz, amor e união' },
@@ -1282,6 +1282,8 @@ const AdminPanel = () => {
                     </div>
                   </div>
                   <div><Label>Subtema</Label><Input value={slide.eyebrow || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, eyebrow: e.target.value } : item))} placeholder="Ex.: PAZ E ESPERANÇA" /></div>
+                  <div><Label>Frase principal (destaque grande)</Label><Textarea value={slide.title || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, title: e.target.value } : item))} rows={2} placeholder="Escreva uma mensagem marcante para o slide" /></div>
+                  <div><Label>Frase de fechamento (reflexão)</Label><Textarea value={slide.description || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, description: e.target.value } : item))} rows={2} placeholder="Finalize com uma mensagem reflexiva" /></div>
                 </div>
               ))}
             </CardContent>
