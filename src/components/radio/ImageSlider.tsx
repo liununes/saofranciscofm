@@ -1,64 +1,110 @@
-import { useState, useEffect } from 'react';
-import { useRadio } from '@/contexts/RadioContext';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import slide1 from '@/assets/slide-1.jpg';
-import slide2 from '@/assets/slide-2.jpg';
+import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, Radio, Headphones, Sun, Leaf, Snowflake, Flower2 } from 'lucide-react';
+
+const seasonalCampaigns = [
+  {
+    id: 'summer',
+    name: 'VERÃO',
+    eyebrow: 'VERÃO NA NOSSA REGIÃO',
+    title: 'O seu verão tem trilha sonora.',
+    description: 'Dias de sol, bons momentos e a companhia de quem está sempre com você.',
+    accent: 'Sintonize 106,3 FM',
+    icon: Sun,
+  },
+  {
+    id: 'autumn',
+    name: 'OUTONO',
+    eyebrow: 'OUTONO COM A GENTE',
+    title: 'Toda estação fica melhor com música.',
+    description: 'A boa companhia, a informação e a música que fazem parte do seu dia.',
+    accent: 'Rádio São Francisco — 106,3 FM',
+    icon: Leaf,
+  },
+  {
+    id: 'winter',
+    name: 'INVERNO',
+    eyebrow: 'INVERNO NA SINTONIA',
+    title: 'Aqueça seus dias com boa música.',
+    description: 'Mesmo nos dias mais frios, a Rádio São Francisco está perto de você.',
+    accent: 'Fique na nossa sintonia',
+    icon: Snowflake,
+  },
+  {
+    id: 'spring',
+    name: 'PRIMAVERA',
+    eyebrow: 'PRIMAVERA NO AR',
+    title: 'Novas cores, novas histórias. A mesma companhia.',
+    description: 'A primavera chegou. Compartilhe essa estação com música e boas notícias.',
+    accent: 'Sintonize 106,3 FM',
+    icon: Flower2,
+  },
+];
+
+function getCurrentSeason(date = new Date()) {
+  const month = date.getMonth();
+  const day = date.getDate();
+  // Estações do Hemisfério Sul, considerando as datas usuais de início.
+  if ((month === 11 && day >= 21) || month === 0 || month === 1 || (month === 2 && day < 20)) return 'summer';
+  if ((month === 2 && day >= 20) || month === 3 || month === 4 || (month === 5 && day < 21)) return 'autumn';
+  if ((month === 5 && day >= 21) || month === 6 || month === 7 || (month === 8 && day < 22)) return 'winter';
+  return 'spring';
+}
 
 const ImageSlider = () => {
-  const { config } = useRadio();
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  const images = config.slide_imagens.length > 0
-    ? [...config.slide_imagens].sort((a, b) => a.ordem - b.ordem).map(s => s.imagem).filter(Boolean)
-    : [slide1, slide2];
+  const [season, setSeason] = useState(() => getCurrentSeason());
+  const campaign = seasonalCampaigns.find(item => item.id === season) ?? seasonalCampaigns[0];
+  const SeasonIcon = campaign.icon;
 
   useEffect(() => {
-    if (images.length <= 1) return;
+    const timer = window.setInterval(() => setSeason(getCurrentSeason()), 60 * 60 * 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
     const timer = window.setInterval(() => {
-      setCurrentIndex(prev => (prev + 1) % images.length);
+      setCurrentIndex(index => (index + 1) % seasonalCampaigns.length);
     }, 6500);
     return () => window.clearInterval(timer);
-  }, [images.length]);
+  }, []);
 
-  useEffect(() => {
-    if (currentIndex >= images.length) setCurrentIndex(0);
-  }, [currentIndex, images.length]);
+  const activeCampaign = seasonalCampaigns[(seasonalCampaigns.findIndex(item => item.id === season) + currentIndex) % seasonalCampaigns.length];
+  const ActiveIcon = activeCampaign.icon;
 
-  const prev = () => setCurrentIndex(i => (i - 1 + images.length) % images.length);
-  const next = () => setCurrentIndex(i => (i + 1) % images.length);
-
-  if (images.length === 0) return null;
+  const move = (direction: number) => {
+    setCurrentIndex(index => (index + direction + seasonalCampaigns.length) % seasonalCampaigns.length);
+  };
 
   return (
-    <section className="radio-promo-slider" aria-label="Campanhas e chamadas da Rádio São Francisco FM">
-      <div className="radio-promo-slider__media">
-        {images.map((img, i) => (
-          <img
-            key={i}
-            src={img}
-            alt={`Slide promocional ${i + 1} da Rádio São Francisco FM`}
-            className={`radio-promo-slider__image ${i === currentIndex ? 'is-active' : ''}`}
-            loading={i === 0 ? 'eager' : 'lazy'}
+    <section className={`radio-promo-slider radio-promo-slider--${activeCampaign.id}`} aria-label="Campanhas sazonais da Rádio São Francisco FM">
+      <div className="radio-promo-slider__art" aria-hidden="true">
+        <span className="radio-promo-slider__orb radio-promo-slider__orb--one" />
+        <span className="radio-promo-slider__orb radio-promo-slider__orb--two" />
+        <span className="radio-promo-slider__season-icon"><ActiveIcon /></span>
+        <span className="radio-promo-slider__soundwave" />
+      </div>
+      <div className="radio-promo-slider__content" key={activeCampaign.id}>
+        <div className="radio-promo-slider__eyebrow"><span className="radio-promo-slider__live-dot" />{activeCampaign.eyebrow}</div>
+        <div className="radio-promo-slider__brand"><Radio size={17} strokeWidth={2.5} /> RÁDIO SÃO FRANCISCO <span>106,3 FM</span></div>
+        <h2>{activeCampaign.title}</h2>
+        <p>{activeCampaign.description}</p>
+        <div className="radio-promo-slider__signature"><Headphones size={16} /> {activeCampaign.accent}</div>
+      </div>
+      <div className="radio-promo-slider__frequency" aria-hidden="true">106,3</div>
+      <div className="radio-promo-slider__season-label" aria-hidden="true">{activeCampaign.name}</div>
+      <button onClick={() => move(-1)} aria-label="Tema anterior" className="radio-promo-slider__arrow radio-promo-slider__arrow--prev"><ChevronLeft /></button>
+      <button onClick={() => move(1)} aria-label="Próximo tema" className="radio-promo-slider__arrow radio-promo-slider__arrow--next"><ChevronRight /></button>
+      <div className="radio-promo-slider__pagination">
+        {seasonalCampaigns.map((item, index) => (
+          <button
+            key={item.id}
+            onClick={() => setCurrentIndex(index)}
+            aria-label={`Mostrar tema de ${item.name.toLowerCase()}`}
+            aria-current={item.id === activeCampaign.id ? 'true' : undefined}
+            className={item.id === activeCampaign.id ? 'is-active' : ''}
           />
         ))}
       </div>
-      {images.length > 1 && (
-        <>
-          <button onClick={prev} aria-label="Slide anterior" className="radio-promo-slider__arrow radio-promo-slider__arrow--prev"><ChevronLeft /></button>
-          <button onClick={next} aria-label="Próximo slide" className="radio-promo-slider__arrow radio-promo-slider__arrow--next"><ChevronRight /></button>
-          <div className="radio-promo-slider__pagination">
-            {images.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrentIndex(i)}
-                aria-label={`Ir para o slide ${i + 1}`}
-                aria-current={i === currentIndex ? 'true' : undefined}
-                className={i === currentIndex ? 'is-active' : ''}
-              />
-            ))}
-          </div>
-        </>
-      )}
     </section>
   );
 };
