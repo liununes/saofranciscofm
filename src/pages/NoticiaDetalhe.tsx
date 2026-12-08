@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
-import RadioPublicTopbar from '@/components/radio/RadioPublicTopbar';
 import RadioFooter from '@/components/radio/RadioFooter';
 import WhatsAppButton from '@/components/radio/WhatsAppButton';
 import ShareButtons from '@/components/radio/ShareButtons';
@@ -81,7 +80,6 @@ const NoticiaDetalhe = () => {
 
   return (
     <div className="radio-page min-h-screen bg-background">
-      <RadioPublicTopbar />
       <main className="radio-page__main radio-article container mx-auto px-4 py-8 max-w-3xl">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-primary hover:underline mb-6">
           <ArrowLeft className="w-4 h-4" /> Voltar
