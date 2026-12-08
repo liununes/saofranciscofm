@@ -186,3 +186,114 @@ body { background:hsl(var(--radio-canvas)); }
  .radio-news__item .radio-news__image { flex-basis:155px; height:155px; }
  .radio-news__item .radio-news__body { padding:.9rem; }
 }
+
+
+/* Identidade vibrante + decoração natalina leve — dezembro/2026 */
+:root {
+  --radio-navy: 216 82% 13%;
+  --radio-blue: 211 100% 43%;
+  --radio-blue-deep: 218 88% 21%;
+  --radio-gold: 44 100% 52%;
+  --radio-canvas: 210 35% 97%;
+  --radio-line: 214 28% 87%;
+}
+.radio-page {
+  background-color: hsl(var(--radio-canvas));
+  background-image: radial-gradient(circle at 8% 12%, hsl(211 100% 48% / .055), transparent 24rem),
+    radial-gradient(circle at 92% 38%, hsl(44 100% 52% / .07), transparent 26rem);
+}
+.radio-header {
+  background: linear-gradient(105deg, #071b3d 0%, #063f86 58%, #0876ce 100%);
+  border-bottom: 3px solid #ffc928;
+  box-shadow: 0 12px 30px -20px #06152e;
+}
+.radio-header nav a { font-weight: 750; }
+.radio-header nav a[aria-current="page"],
+.radio-header nav a:hover { background: #ffffff20; color: #fff; }
+.radio-player {
+  background: radial-gradient(ellipse at 12% 5%, #087ee8 0, transparent 38%),
+    radial-gradient(ellipse at 88% 100%, #f8b90035 0, transparent 34%),
+    linear-gradient(118deg, #061735 0%, #082e65 54%, #0756a5 100%);
+}
+.radio-player__panel {
+  border: 1px solid #ffffff42 !important;
+  background: linear-gradient(135deg, #ffffff26, #ffffff12) !important;
+  box-shadow: 0 22px 58px -30px #00112f;
+}
+.radio-player__panel > button:first-of-type {
+  background: linear-gradient(145deg, #ffdc45, #ffae00) !important;
+  color: #09234a !important;
+}
+.radio-section,.radio-card,.radio-promo {
+  border-color: hsl(var(--radio-blue) / .14);
+  box-shadow: 0 14px 34px -29px #082e6570;
+}
+.radio-section { border-radius: 1.15rem; }
+.radio-news > h2 svg,.radio-section > h2 svg { color: #0875d1; }
+.radio-news__item { border-color: hsl(var(--radio-blue) / .16); }
+.radio-news__item:hover { border-color: #0875d1; }
+.radio-news__item .radio-news__body > span { color: #0566bd; }
+.radio-schedule__heading,.radio-content__heading {
+  background: radial-gradient(circle at 90% 10%, #ffffff2a, transparent 35%),
+    linear-gradient(115deg, #071b3d, #075cb0);
+  border-bottom: 4px solid #ffc928;
+}
+.radio-footer {
+  background: radial-gradient(ellipse at 50% 0%, #087ee866, transparent 55%),
+    linear-gradient(115deg, #061735, #082e65);
+}
+.radio-footer { border-top: 4px solid #ffc928; }
+.radio-holiday-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.radio-holiday-bauble {
+  position: absolute;
+  top: -12vh;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  opacity: .88;
+  background: radial-gradient(circle at 32% 25%, #ffffffd9 0 5%, #ffffff55 9%, transparent 24%),
+    radial-gradient(circle at 38% 30%, var(--shine), var(--ornament) 58%, var(--shade) 100%);
+  box-shadow: inset -5px -7px 10px #00152b35, 0 3px 10px #00152b28;
+  animation: radio-bauble-fall var(--duration) linear var(--delay) infinite;
+  will-change: transform;
+}
+.radio-holiday-bauble::before {
+  content: "";
+  position: absolute;
+  width: 34%;
+  height: 12%;
+  left: 33%;
+  top: -8%;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #a9a9a9, #fff, #777);
+}
+.radio-holiday-bauble::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 9vh;
+  left: 50%;
+  bottom: 100%;
+  background: linear-gradient(#ffffffa8, #ffffff08);
+}
+@keyframes radio-bauble-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--drift), 55vh, 0) rotate(180deg); }
+  100% { transform: translate3d(calc(var(--drift) * -0.45), 118vh, 0) rotate(360deg); }
+}
+@media (max-width: 767px) {
+  .radio-holiday-bauble { opacity: .72; }
+  .radio-page__main { padding-top: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radio-holiday-layer { display: none; }
+  .radio-holiday-bauble { animation: none; }
+}
