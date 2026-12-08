@@ -265,3 +265,103 @@ body { background:hsl(var(--radio-canvas)); }
 .radio-christmas-icons span:nth-child(3n){filter:drop-shadow(0 3px 5px #00152e99) drop-shadow(0 0 12px #ff425b99)}
 @keyframes radio-xmas-character{from{transform:translate3d(-5px,-8px,0) rotate(-8deg)}to{transform:translate3d(8px,10px,0) rotate(8deg)}}
 @media(max-width:767px){.radio-christmas-lights i{width:10px;height:15px}.radio-christmas-icons span{font-size:25px}.radio-christmas-icons span:nth-child(4n + 1){font-size:32px}}
+
+
+/* Correção estrutural: cenário natalino fixo no fundo, nunca sobre o conteúdo */
+.radio-public-effects {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+.radio-page {
+  position: relative;
+  z-index: 1;
+  background-color: transparent;
+}
+.radio-header { z-index: 50; }
+.radio-footer { position: relative; z-index: 1; }
+
+/* Cartões de notícias: altura natural e texto integral, sem line-clamp */
+.radio-news__grid {
+  align-items: stretch;
+  grid-auto-rows: auto;
+}
+.radio-news__item {
+  display: flex;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+.radio-news__item > div {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+}
+.radio-news__item .radio-news__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 1.05rem 1.15rem 1.15rem;
+}
+.radio-news__item .radio-news__body h3,
+.radio-news__item .radio-news__body p {
+  display: block;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
+}
+.radio-news__item .radio-news__body h3 { line-height: 1.45; }
+.radio-news__item .radio-news__body p { line-height: 1.65; }
+.radio-news__item .radio-news__body > span {
+  margin-top: auto;
+  padding-top: .85rem;
+}
+.radio-news__modal {
+  max-height: 90dvh !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+.radio-news__modal [data-slot="dialog-title"] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.radio-news__article-body,
+.radio-article__body,
+.radio-about__body {
+  max-height: none !important;
+  overflow: visible !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.9;
+}
+.radio-article {
+  height: auto;
+  overflow: visible;
+}
+.radio-article h1 {
+  overflow-wrap: anywhere;
+}
+.radio-schedule__item h3 {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.radio-schedule__item .min-w-0 {
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .radio-news__item { min-height: 0; }
+  .radio-news__item .radio-news__body { padding: .95rem; }
+  .radio-news__modal { width: calc(100vw - 1rem) !important; max-width: none !important; }
+}
