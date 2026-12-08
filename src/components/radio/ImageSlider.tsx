@@ -43,7 +43,7 @@ const ImageSlider = () => {
   const defaultChristmas = !hasSeasonalConfig && legacyChristmasSlides.length === 0
     ? DEFAULT_CHRISTMAS_MESSAGES.map(slide => ({ ...slide, season: 'christmas' }))
     : [];
-  const defaultNewYear = !seasonalThemes.newyear
+  const defaultNewYear = !hasSeasonalConfig && legacyChristmasSlides.length === 0
     ? DEFAULT_NEWYEAR_MESSAGES.map(slide => ({ ...slide, season: 'newyear' }))
     : [];
   const messages = [...enabledThemes, ...legacyMessages, ...defaultChristmas, ...defaultNewYear];
@@ -63,7 +63,7 @@ const ImageSlider = () => {
   useEffect(() => { setCurrentIndex(index => items.length ? index % items.length : 0); }, [items.length]);
 
   const move = (direction: number) => setCurrentIndex(index => (index + direction + items.length) % items.length);
-  if (!active) return null;
+  if (config.visibilidade_slides === false || !active) return null;
 
   if (active.type === 'image') {
     return (
