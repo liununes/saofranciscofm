@@ -1,5 +1,5 @@
 import { useRadio } from '@/contexts/RadioContext';
-import RadioHeader from '@/components/radio/RadioHeader';
+import RadioPublicTopbar from '@/components/radio/RadioPublicTopbar';
 import RadioFooter from '@/components/radio/RadioFooter';
 import WhatsAppButton from '@/components/radio/WhatsAppButton';
 import { Clock, Mic, Radio } from 'lucide-react';
@@ -18,7 +18,7 @@ const Programacao = () => {
 
   return (
     <div className="radio-page min-h-screen bg-background">
-      <RadioHeader />
+      <RadioPublicTopbar />
       <main className="radio-page__main container mx-auto px-4 py-8">
         <div className="radio-schedule__heading flex items-center gap-3 mb-8">
           <Radio className="w-8 h-8 text-primary" />
