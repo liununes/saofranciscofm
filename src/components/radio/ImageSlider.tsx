@@ -102,7 +102,7 @@ const ImageSlider = () => {
               const seasonSlides = messages.filter((slide: any) => slide.season === season);
               const slideIndex = Math.max(0, seasonSlides.findIndex((slide: any) => slide.id === active.id));
               const illustrations: Record<string, string[]> = {
-                christmas: ['🎅', '🎄', '🎁', '🔔', ' wreath '],
+                christmas: ['🎅', '🎄', '🎁', '🔔', '🎀'],
                 newyear: ['🎆', '🥂', '🎇', '✨', '🎊'],
                 summer: ['☀️', '🏖️', '🌴', '🍉', '🌊'],
                 autumn: ['🍂', '🍁', '🌳', '🧣', '🍃'],
