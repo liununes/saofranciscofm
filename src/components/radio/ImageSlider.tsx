@@ -91,7 +91,21 @@ const ImageSlider = () => {
 
   return (
     <section className={`radio-promo-slider radio-promo-slider--${season}`} aria-label={themeTitle}>
-      <div className="radio-promo-slider__art" aria-hidden="true"><span className="radio-promo-slider__orb radio-promo-slider__orb--one" /><span className="radio-promo-slider__orb radio-promo-slider__orb--two" /><span className="radio-promo-slider__soundwave" /><span className="radio-promo-slider__particles" /></div>
+      <div className="radio-promo-slider__art" aria-hidden="true">
+        <span className="radio-promo-slider__orb radio-promo-slider__orb--one" />
+        <span className="radio-promo-slider__orb radio-promo-slider__orb--two" />
+        <span className="radio-promo-slider__soundwave" />
+        <span className="radio-promo-slider__particles" />
+        <div className="radio-promo-slider__decor" aria-hidden="true">
+          {(season === 'christmas' ? ['✦','❄','🎄','✧','❄','🔔','✦','🎁'] :
+            season === 'newyear' ? ['✦','✧','🎆','✦','🎇','✧','✦','🎆'] :
+            season === 'summer' ? ['☀','✦','🌴','☼','✧','🌊','☀','✦'] :
+            season === 'autumn' ? ['🍂','🍁','✧','🍂','🍁','✦','🍂','🍁'] :
+            season === 'winter' ? ['❄','❅','❆','❄','✧','❅','❄','❆'] :
+            season === 'spring' ? ['🌸','🌼','🌷','✿','🌸','🌺','🌼','✿'] : ['✦','✧','✦','✧'])
+            .map((symbol, index) => <span key={index} style={{ '--decor-index': index } as React.CSSProperties}>{symbol}</span>)}
+        </div>
+      </div>
       <div className="radio-promo-slider__content" key={active.id}>
         <div className="radio-promo-slider__eyebrow">{themeTitle} · {active.eyebrow || 'MENSAGEM ESPECIAL'}</div>
         <h2>{active.title || themeTitle}</h2>
