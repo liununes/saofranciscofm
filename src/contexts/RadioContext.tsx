@@ -89,7 +89,7 @@ export interface RadioConfig {
   logo_tamanho: number;
   patrocinador_alinhamento: 'left' | 'center' | 'right';
   tema: 'claro' | 'escuro' | 'moderno';
-  visual_config: { enabled: boolean; style: string; quantity: number; speed: number; size: number; intensity: number; radio_details: boolean; primary_color?: string; accent_color?: string; seasonalTheme?: string; promoTextSlides?: Array<{ id: string; eyebrow?: string; title: string; description?: string; accent?: string; active?: boolean }> };
+  visual_config: { enabled: boolean; style: string; quantity: number; speed: number; size: number; intensity: number; radio_details: boolean; primary_color?: string; accent_color?: string; seasonalTheme?: string; promoTextSlides?: Array<{ id: string; eyebrow?: string; title: string; description?: string; accent?: string; active?: boolean }>; seasonalThemes?: Record<string, { enabled: boolean; slides: Array<{ id: string; eyebrow?: string; title: string; description?: string; accent?: string; active?: boolean }> }> };
   musica_atual: string;
   whatsapp_numero: string;
   whatsapp_mensagem: string;
