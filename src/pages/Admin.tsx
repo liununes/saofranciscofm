@@ -1195,6 +1195,14 @@ const AdminPanel = () => {
     { id: 'natal-5', eyebrow: 'TEMPO DE RENOVAR', title: 'Natal é tempo de espalhar bondade e recomeçar.', description: 'Que a mensagem de amor desta data permaneça viva em nossas atitudes durante todo o ano.', active: true },
     { id: 'natal-6', eyebrow: 'O NASCIMENTO DE JESUS', title: 'Que o Menino Jesus renasça em nossos corações e ilumine cada família com amor e esperança.', description: 'No presépio simples de Belém nasceu a maior mensagem de amor. Que Jesus seja presença viva em nossos lares, guiando nossos passos na fé, na paz e na união.', active: true },
   ];
+  const DEFAULT_RADIO_MESSAGES = [
+    { id: 'radio-1', eyebrow: 'A SUA COMPANHIA', title: 'Tem sempre um bom motivo para ficar na sintonia da São Francisco.', description: 'No trabalho, em casa ou pelo caminho, a Rádio São Francisco FM acompanha você com música, informação e alegria.' },
+    { id: 'radio-2', eyebrow: 'MÚSICA QUE APROXIMA', title: 'A trilha sonora dos seus melhores momentos está aqui.', description: 'De uma canção especial a uma lembrança inesquecível, a música tem o poder de aproximar pessoas e tocar corações.' },
+    { id: 'radio-3', eyebrow: 'INFORMAÇÃO E CREDIBILIDADE', title: 'Informação que chega até você, com a atenção que a comunidade merece.', description: 'Acompanhar os acontecimentos é fazer parte da vida da nossa cidade. Informação, prestação de serviço e compromisso com o ouvinte.' },
+    { id: 'radio-4', eyebrow: 'PERTINHO DE VOCÊ', title: 'Uma rádio feita de vozes, histórias e pessoas.', description: 'A Rádio São Francisco valoriza a comunidade, abre espaço para boas conversas e mantém viva a conexão com quem nos acompanha.' },
+    { id: 'radio-5', eyebrow: 'SINTONIA COM A ALEGRIA', title: 'Ligue o rádio, aumente o sorriso e aproveite o momento.', description: 'Tem música para todos os gostos, companhia para todos os dias e uma programação pensada para estar ao seu lado.' },
+    { id: 'radio-6', eyebrow: 'RÁDIO SÃO FRANCISCO FM 106,3', title: 'Nossa frequência é estar cada vez mais perto de você.', description: 'Obrigado por fazer parte da nossa história. É por você e para você que seguimos no ar, todos os dias.' },
+  ];
   const DEFAULT_NEWYEAR_MESSAGES = [
     { id: 'ano-novo-1', eyebrow: 'NOVOS SONHOS', title: 'Que o novo ano traga coragem para realizar novos sonhos.', description: 'Que cada dia seja uma oportunidade de recomeçar com fé, esperança e determinação.', active: true },
     { id: 'ano-novo-2', eyebrow: 'NOVAS CONQUISTAS', title: 'Um novo ciclo começa com a força de acreditar.', description: 'Que os desafios se transformem em aprendizado e cada conquista seja motivo de gratidão.', active: true },
@@ -1227,6 +1235,7 @@ const AdminPanel = () => {
   const defaultSlidesForTheme = (id: string) =>
     id === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES :
     id === 'newyear' ? DEFAULT_NEWYEAR_MESSAGES :
+    id === 'radio' ? DEFAULT_RADIO_MESSAGES :
     DEFAULT_SEASONAL_MESSAGES[id] || [];
 
   const THEME_DEFINITIONS = [
@@ -1236,6 +1245,7 @@ const AdminPanel = () => {
     { id: 'autumn', label: 'Outono', description: 'Mensagens para a estação do outono' },
     { id: 'winter', label: 'Inverno', description: 'Mensagens para a estação do inverno' },
     { id: 'spring', label: 'Primavera', description: 'Mensagens para a estação da primavera' },
+    { id: 'radio', label: 'Rádio São Francisco', description: 'Mensagens institucionais da emissora, independentes das datas e estações' },
   ];
   const savedThemes = rc.visual_config?.seasonalThemes || {};
   const getTheme = (id: string) => {
@@ -1285,7 +1295,7 @@ const AdminPanel = () => {
     <div className="space-y-6">
       <Card><CardContent className="pt-5 space-y-2">
         <h2 className="font-display font-bold text-xl text-foreground">Temas especiais e sazonais</h2>
-        <p className="text-sm text-muted-foreground">Natal e Ano Novo ficam ativados juntos nesta época. Cada slide mostra somente o tema principal e seu subtema, com cores e animações próprias.</p>
+        <p className="text-sm text-muted-foreground">Ative cada tema de forma independente. O tema Rádio São Francisco é permanente e pode ser ligado ou desligado a qualquer momento, sem depender das datas comemorativas ou das estações do ano.</p>
       </CardContent></Card>
       {THEME_DEFINITIONS.map(themeDef => {
         const theme = getTheme(themeDef.id);
