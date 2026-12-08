@@ -1068,3 +1068,129 @@ body { background:hsl(var(--radio-canvas)); }
   }
   .radio-promo-slider__image{object-fit:contain}
 }
+
+
+/* Slider sazonal: arte própria em CSS, sem reaproveitar imagens cadastradas no painel */
+.radio-promo-slider{
+  position:relative!important;
+  isolation:isolate;
+  display:block;
+  width:100%;
+  aspect-ratio:16/5;
+  min-height:245px;
+  max-height:430px;
+  overflow:hidden;
+  border-radius:0;
+  color:#fff;
+  background:#092b50;
+}
+.radio-promo-slider__art{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  background:linear-gradient(110deg,#08264a 0%,#0b4b78 58%,#087e9a 100%);
+}
+.radio-promo-slider__art::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.22;
+  background:repeating-linear-gradient(135deg,transparent 0 34px,#ffffff12 35px 36px,transparent 37px 72px);
+}
+.radio-promo-slider__orb{
+  position:absolute;
+  display:block;
+  border-radius:50%;
+  filter:blur(1px);
+  opacity:.7;
+}
+.radio-promo-slider__orb--one{width:min(38vw,470px);aspect-ratio:1;right:9%;top:-38%;background:radial-gradient(circle at 35% 35%,#ffffff50,transparent 68%);border:1px solid #ffffff25}
+.radio-promo-slider__orb--two{width:min(27vw,330px);aspect-ratio:1;right:24%;bottom:-62%;background:radial-gradient(circle,#ffffff24,transparent 68%);border:1px solid #ffffff20}
+.radio-promo-slider__season-icon{
+  position:absolute;
+  right:18%;
+  top:50%;
+  display:grid;
+  place-items:center;
+  width:clamp(110px,17vw,220px);
+  aspect-ratio:1;
+  transform:translateY(-50%);
+  border:1px solid #ffffff35;
+  border-radius:50%;
+  color:#ffffffd9;
+  background:#ffffff0c;
+  box-shadow:0 0 0 22px #ffffff08,0 0 0 48px #ffffff05;
+}
+.radio-promo-slider__season-icon svg{width:48%;height:48%;stroke-width:1.15}
+.radio-promo-slider__soundwave{
+  position:absolute;
+  right:4%;
+  bottom:18%;
+  width:34%;
+  height:24%;
+  opacity:.24;
+  background:repeating-linear-gradient(90deg,transparent 0 7px,#fff 7px 10px,transparent 10px 17px);
+  clip-path:polygon(0 48%,3% 38%,6% 56%,9% 20%,12% 75%,15% 34%,18% 60%,21% 8%,24% 89%,27% 28%,30% 68%,33% 17%,36% 80%,39% 36%,42% 57%,45% 4%,48% 94%,51% 30%,54% 67%,57% 18%,60% 80%,63% 35%,66% 60%,69% 10%,72% 90%,75% 27%,78% 69%,81% 20%,84% 78%,87% 36%,90% 57%,93% 14%,96% 80%,100% 48%);
+}
+.radio-promo-slider__content{
+  display:block!important;
+  position:absolute;
+  z-index:1;
+  left:clamp(1.5rem,8vw,8rem);
+  top:50%;
+  width:min(53%,650px);
+  transform:translateY(-50%);
+  animation:radio-promo-enter .65s both;
+}
+.radio-promo-slider__eyebrow{display:flex;align-items:center;gap:.65rem;margin-bottom:.9rem;color:#ffcf45;font-size:.72rem;font-weight:850;letter-spacing:.18em}
+.radio-promo-slider__live-dot{width:.52rem;height:.52rem;border-radius:50%;background:#ffcb35;box-shadow:0 0 0 5px #ffcb3530}
+.radio-promo-slider__brand{display:flex;align-items:center;gap:.55rem;margin-bottom:1rem;color:#fff;font-size:.78rem;font-weight:850;letter-spacing:.12em}
+.radio-promo-slider__brand svg{color:#ffca35}
+.radio-promo-slider__brand span{margin-left:.2rem;padding:.28rem .55rem;border-radius:3px;background:#ffca35;color:#08244c;font-size:.72rem;letter-spacing:.06em}
+.radio-promo-slider__content h2{max-width:650px;margin:0;color:#fff;font-family:Montserrat,Arial,sans-serif;font-size:clamp(2rem,4.2vw,4.15rem);font-weight:900;line-height:1.03;letter-spacing:-.05em;text-wrap:balance;text-shadow:0 3px 20px #00132d70}
+.radio-promo-slider__content p{max-width:510px;margin:.9rem 0 1.15rem;color:#fff;font-size:clamp(.9rem,1.25vw,1.1rem);font-weight:500;line-height:1.5;text-shadow:0 2px 12px #00132d80}
+.radio-promo-slider__signature{display:inline-flex;align-items:center;gap:.55rem;padding:.65rem .95rem;border-radius:4px;background:#ffc52f;color:#09254b;font-size:.8rem;font-weight:900;letter-spacing:.025em}
+.radio-promo-slider__frequency{position:absolute;right:5%;top:50%;z-index:0;transform:translateY(-50%);color:#fff;font-size:clamp(4rem,12vw,11rem);font-weight:950;letter-spacing:-.1em;line-height:1;opacity:.13}
+.radio-promo-slider__season-label{position:absolute;right:2.2rem;bottom:1.35rem;color:#ffffff9c;font-size:.68rem;font-weight:850;letter-spacing:.22em}
+.radio-promo-slider__arrow{position:absolute;z-index:3;top:50%;display:grid;place-items:center;width:42px;height:42px;transform:translateY(-50%);border:1px solid #ffffff55;border-radius:50%;background:#061b3c80;color:#fff;opacity:.85;transition:background .2s,opacity .2s}
+.radio-promo-slider__arrow:hover{background:#ffc52f;color:#08244c;opacity:1}
+.radio-promo-slider__arrow svg{width:21px;height:21px}
+.radio-promo-slider__arrow--prev{left:1.1rem}.radio-promo-slider__arrow--next{right:1.1rem}
+.radio-promo-slider__pagination{position:absolute;z-index:3;left:clamp(1.5rem,8vw,8rem);bottom:1.35rem;display:flex;gap:.45rem}
+.radio-promo-slider__pagination button{width:23px;height:4px;padding:0;border:0;border-radius:4px;background:#ffffff70;transition:width .2s,background .2s}
+.radio-promo-slider__pagination button.is-active{width:43px;background:#ffc52f}
+/* Verão: azul-turquesa e luz solar */
+.radio-promo-slider--summer .radio-promo-slider__art{background:linear-gradient(110deg,#07345b 0%,#087b9b 58%,#13a6a2 100%)}
+.radio-promo-slider--summer .radio-promo-slider__orb--one{background:radial-gradient(circle at 35% 35%,#fff6b966,#ffbd4250 45%,transparent 70%)}
+/* Outono: âmbar, cobre e folhas */
+.radio-promo-slider--autumn .radio-promo-slider__art{background:linear-gradient(110deg,#34233a 0%,#81452f 58%,#c17a32 100%)}
+.radio-promo-slider--autumn .radio-promo-slider__orb--one{background:radial-gradient(circle at 35% 35%,#ffe6a8aa,#d57b3a66 48%,transparent 70%)}
+/* Inverno: azul profundo e brilho frio */
+.radio-promo-slider--winter .radio-promo-slider__art{background:linear-gradient(110deg,#071d42 0%,#174d78 58%,#4789a6 100%)}
+.radio-promo-slider--winter .radio-promo-slider__orb--one{background:radial-gradient(circle at 35% 35%,#ffffffaa,#b9e8ff55 48%,transparent 70%)}
+/* Primavera: verde e flores */
+.radio-promo-slider--spring .radio-promo-slider__art{background:linear-gradient(110deg,#123b45 0%,#267b65 58%,#76a65c 100%)}
+.radio-promo-slider--spring .radio-promo-slider__orb--one{background:radial-gradient(circle at 35% 35%,#fff5d6aa,#e6a5b966 48%,transparent 70%)}
+@media(max-width:767px){
+  .radio-promo-slider{aspect-ratio:16/8;min-height:210px;max-height:285px}
+  .radio-promo-slider__content{left:1.15rem;top:48%;width:calc(100% - 2.3rem)}
+  .radio-promo-slider__eyebrow{margin-bottom:.55rem;font-size:.56rem;letter-spacing:.12em}
+  .radio-promo-slider__brand{margin-bottom:.6rem;font-size:.58rem;letter-spacing:.06em}
+  .radio-promo-slider__brand span{font-size:.55rem}
+  .radio-promo-slider__content h2{max-width:80%;font-size:clamp(1.35rem,6vw,2.2rem)}
+  .radio-promo-slider__content p{max-width:78%;margin:.5rem 0 .65rem;font-size:.73rem;line-height:1.35}
+  .radio-promo-slider__signature{padding:.48rem .65rem;font-size:.63rem}
+  .radio-promo-slider__season-icon{right:7%;top:29%;width:clamp(75px,22vw,115px);opacity:.65}
+  .radio-promo-slider__orb--one{width:55vw;right:-4%;top:-16%}
+  .radio-promo-slider__orb--two{width:45vw;right:2%;bottom:-55%}
+  .radio-promo-slider__soundwave{right:0;bottom:12%;width:43%;height:18%}
+  .radio-promo-slider__frequency{right:3%;top:16%;transform:none;font-size:3.4rem}
+  .radio-promo-slider__season-label{right:1rem;bottom:1rem;font-size:.55rem}
+  .radio-promo-slider__arrow{top:auto;bottom:.7rem;width:30px;height:30px;transform:none}
+  .radio-promo-slider__arrow--prev{left:auto;right:3.2rem}.radio-promo-slider__arrow--next{right:.65rem}
+  .radio-promo-slider__pagination{left:1.15rem;bottom:.95rem;gap:.3rem}
+  .radio-promo-slider__pagination button{width:14px;height:3px}
+  .radio-promo-slider__pagination button.is-active{width:27px}
+}
+@media(prefers-reduced-motion:reduce){.radio-promo-slider__content{animation:none!important}}
