@@ -1429,3 +1429,47 @@ body { background:hsl(var(--radio-canvas)); }
 .radio-promo-slider--radio .radio-promo-slider__hero-illustration{
   filter:drop-shadow(0 12px 24px #00152b88)!important;
 }
+
+
+/* Presépio: reduzir a tipografia para manter a mensagem completa visível */
+.radio-promo-slider--natal-6 .radio-promo-slider__content{
+  width:min(56%,700px);
+  left:clamp(1.25rem,6vw,6rem);
+}
+.radio-promo-slider--natal-6 .radio-promo-slider__content h2{
+  max-width:100%;
+  font-size:clamp(1.55rem,2.65vw,2.85rem);
+  line-height:1.08;
+  letter-spacing:-.035em;
+}
+.radio-promo-slider--natal-6 .radio-promo-slider__closing{
+  max-width:100%;
+  margin-top:.65rem;
+  font-size:clamp(.78rem,.92vw,.96rem);
+  line-height:1.35;
+}
+.radio-promo-slider--natal-6 .radio-promo-slider__eyebrow{
+  margin-bottom:.65rem;
+  font-size:clamp(.68rem,.85vw,.82rem);
+}
+@media(max-width:767px){
+  .radio-promo-slider--natal-6 .radio-promo-slider__content{
+    left:.85rem;
+    width:58%;
+  }
+  .radio-promo-slider--natal-6 .radio-promo-slider__content h2{
+    font-size:clamp(1.05rem,4vw,1.5rem);
+    line-height:1.08;
+  }
+  .radio-promo-slider--natal-6 .radio-promo-slider__closing{
+    font-size:clamp(.62rem,2.15vw,.76rem);
+    line-height:1.25;
+    margin-top:.4rem;
+  }
+  .radio-promo-slider--natal-6 .radio-promo-slider__eyebrow{
+    font-size:.58rem;
+    letter-spacing:.08em;
+    padding:.3rem .55rem;
+    margin-bottom:.45rem;
+  }
+}
