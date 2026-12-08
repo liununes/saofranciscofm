@@ -830,3 +830,28 @@ body { background:hsl(var(--radio-canvas)); }
   aspect-ratio: 1 / 1 !important;
   object-fit: cover !important;
 }
+
+
+/* Slider principal: banner horizontal, inspirado na proporção visual da BH FM */
+.radio-slider {
+  width:100% !important;
+  aspect-ratio:16 / 5 !important;
+  min-height:0 !important;
+  max-height:430px !important;
+  height:auto !important;
+  border-radius:0 !important;
+}
+.radio-slider img {
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center !important;
+}
+@media(max-width:767px) {
+  .radio-slider {
+    aspect-ratio:16 / 7 !important;
+    max-height:230px !important;
+    min-height:0 !important;
+    border-radius:0 !important;
+  }
+}
