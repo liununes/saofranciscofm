@@ -71,6 +71,8 @@ const ImageSlider = () => {
     );
   }
 
+  const season = active.season || 'christmas';
+
   return (
     <section className={`radio-promo-slider radio-promo-slider--${season}`} aria-label="Mensagens especiais da Rádio São Francisco">
       <div className="radio-promo-slider__art" aria-hidden="true"><span className="radio-promo-slider__orb radio-promo-slider__orb--one" /><span className="radio-promo-slider__orb radio-promo-slider__orb--two" /><span className="radio-promo-slider__soundwave" /></div>
