@@ -1,213 +1,66 @@
-import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Newspaper, ArrowRight } from 'lucide-react';
 import { useRadio } from '@/contexts/RadioContext';
-import { Newspaper, ArrowRight, ExternalLink } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { supabase } from '@/integrations/supabase/client';
-import ShareButtons from '@/components/radio/ShareButtons';
-import InlineAd from '@/components/radio/InlineAd';
-
-interface NoticiaModal {
-  id: string;
-  titulo: string;
-  resumo: string;
-  imagem?: string;
-  conteudo?: string;
-  created_at?: string;
-  updated_at?: string;
-  link_completo?: string;
-  patrocinador_id?: string;
-  patrocinador_ativo?: boolean;
-  patrocinador?: any;
-  publicidade_ativa?: boolean;
-  fonte?: string;
-}
 
 const formatDate = (dateStr?: string) => {
   if (!dateStr) return '';
   return new Date(dateStr).toLocaleDateString('pt-BR');
 };
 
-const formatDateTime = (dateStr?: string) => {
-  if (!dateStr) return '';
-  const d = new Date(dateStr);
-  return `${d.toLocaleDateString('pt-BR')} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
-};
-
 const NewsSection = () => {
   const { config } = useRadio();
-  const [selected, setSelected] = useState<NoticiaModal | null>(null);
-  const isHorizontalGrid = true;
-
-  const openNoticia = async (n: any) => {
-    const { data } = await supabase.from('noticias').select('*').eq('id', n.id).single();
-    setSelected({
-      ...n,
-      conteudo: data?.conteudo || n.resumo,
-      link_completo: data?.link_completo || n.link_completo,
-    });
-  };
-
-  const renderModalContent = () => {
-    if (!selected) return null;
-    const text = selected.conteudo || selected.resumo || '';
-    const pat = selected.patrocinador;
-
-    // Split using more robust regex
-    let paragraphs = text.split(/\n\s*\n/).filter((p: string) => p.trim());
-
-    if (!pat) {
-      return (
-        <div className="space-y-3">
-          <div className="radio-news__article-body prose max-w-none text-foreground whitespace-pre-wrap">{text}</div>
-        </div>
-      );
-    }
-
-    let before = '';
-    let after = '';
-
-    if (paragraphs.length >= 2) {
-      const midpoint = Math.floor(paragraphs.length / 2);
-      before = paragraphs.slice(0, midpoint).join('\n\n');
-      after = paragraphs.slice(midpoint).join('\n\n');
-    } else {
-      const full = paragraphs[0] || text || '';
-      const mid = Math.floor(full.length / 2);
-      // find nearest space around midpoint
-      const leftSpace = full.lastIndexOf(' ', mid);
-      const rightSpace = full.indexOf(' ', mid + 1);
-      let splitAt = -1;
-      if (leftSpace > 50) splitAt = leftSpace;
-      else if (rightSpace !== -1) splitAt = rightSpace;
-      else splitAt = mid;
-
-      before = full.slice(0, splitAt).trim();
-      after = full.slice(splitAt).trim();
-    }
-
-    return (
-      <div className="space-y-4">
-        <div className="radio-news__article-body prose max-w-none text-foreground whitespace-pre-wrap">{before}</div>
-
-        {/* Ad block (full-width) */}
-        <div className="my-6 p-6 bg-muted/60 rounded-xl border border-border text-center w-full">
-          <p className="text-[10px] text-muted-foreground uppercase tracking-wider mb-3">Publicidade</p>
-          <InlineAd patrocinador={pat} />
-        </div>
-
-        <div className="radio-news__article-body prose max-w-none text-foreground whitespace-pre-wrap">{after}</div>
-      </div>
-    );
-  };
-
-  const shareUrl = selected ? `${window.location.origin}/noticia/${selected.id}` : '';
 
   return (
-    <>
-      <div className="radio-section radio-news bg-card rounded-2xl shadow-card p-6">
-        <h2 className="font-display font-bold text-xl text-foreground flex items-center gap-2 mb-5">
-          <Newspaper className="w-5 h-5 text-secondary" />
-          Notícias
-        </h2>
-        <div className="radio-news__grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {config.noticias.map(n => (
-            <article
-              key={n.id}
-              className="radio-news__item group cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              role="button"
-              tabIndex={0}
+    <section className="radio-section radio-news bg-card rounded-2xl p-6">
+      <h2 className="font-display font-bold text-xl text-foreground flex items-center gap-2 mb-5">
+        <Newspaper className="w-5 h-5 text-secondary" />
+        Notícias
+      </h2>
+
+      <div className="radio-news__grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {config.noticias.map(n => (
+          <article key={n.id} className="radio-news__item">
+            <Link
+              to={`/noticia/${n.id}`}
+              className="radio-news__card-link group"
               aria-label={`Ler notícia: ${n.titulo}`}
-              onClick={() => openNoticia(n)}
-              onKeyDown={event => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  void openNoticia(n);
-                }
-              }}
             >
-              <div className={`p-4 rounded-xl hover:bg-muted transition-colors border border-transparent hover:border-border ${isHorizontalGrid ? 'flex flex-col h-full' : ''}`}>
-                {isHorizontalGrid ? (
-                  <>
-                    <div className="radio-news__image">
-                      {n.imagem ? <img src={n.imagem} alt={n.titulo} /> : <div className="radio-news__image-placeholder" aria-hidden="true" />}
-                    </div>
-                    <div className="radio-news__body flex-1 min-w-0">
-                      <h3 className="font-display font-semibold text-base text-foreground group-hover:text-primary transition-colors mb-1.5 break-words">{n.titulo}</h3>
-                      <p className="text-sm text-muted-foreground whitespace-pre-line break-words">{n.resumo}</p>
-                      {n.created_at && <p className="text-xs text-muted-foreground mt-2">{formatDate(n.created_at)}</p>}
-                      {n.fonte && <p className="text-[11px] text-muted-foreground mt-1">Fonte: {n.fonte}</p>}
-                      <span className="inline-flex items-center gap-1 text-sm text-primary font-medium mt-2 group-hover:gap-2 transition-all">
-                        Ler mais <ArrowRight className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
-                  </>
+              <div className="radio-news__image">
+                {n.imagem ? (
+                  <img src={n.imagem} alt={n.titulo} loading="lazy" />
                 ) : (
-                  <div className="flex gap-4">
-                    {n.imagem && <img src={n.imagem} alt={n.titulo} className="w-24 h-20 rounded-xl object-cover flex-shrink-0" />}
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-display font-semibold text-base text-foreground group-hover:text-primary transition-colors mb-1.5">{n.titulo}</h3>
-                      <p className="text-sm text-muted-foreground">{n.resumo}</p>
-                      {n.created_at && <p className="text-xs text-muted-foreground mt-1">{formatDate(n.created_at)}</p>}
-                      {n.fonte && <p className="text-[11px] text-muted-foreground mt-1">Fonte: {n.fonte}</p>}
-                      <span className="inline-flex items-center gap-1 text-sm text-primary font-medium mt-2 group-hover:gap-2 transition-all">
-                        Ler mais <ArrowRight className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
-                  </div>
+                  <div className="radio-news__image-placeholder" aria-hidden="true" />
                 )}
               </div>
-            </article>
-          ))}
-          {config.noticias.length === 0 && (
-            <p className="text-sm text-muted-foreground text-center py-4">Nenhuma notícia publicada.</p>
-          )}
-        </div>
+
+              <div className="radio-news__body">
+                <h3 className="font-display font-semibold text-base text-foreground group-hover:text-primary transition-colors mb-1.5 break-words">
+                  {n.titulo}
+                </h3>
+                <p className="text-sm text-muted-foreground whitespace-pre-line break-words">
+                  {n.resumo}
+                </p>
+                {n.created_at && (
+                  <p className="text-xs text-muted-foreground mt-2">{formatDate(n.created_at)}</p>
+                )}
+                {n.fonte && (
+                  <p className="text-[11px] text-muted-foreground mt-1">Fonte: {n.fonte}</p>
+                )}
+                <span className="inline-flex items-center gap-1 text-sm text-primary font-medium mt-3">
+                  Ler notícia <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </Link>
+          </article>
+        ))}
+
+        {config.noticias.length === 0 && (
+          <p className="text-sm text-muted-foreground text-center py-4">
+            Nenhuma notícia publicada.
+          </p>
+        )}
       </div>
-
-      {/* Modal */}
-      <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
-        <DialogContent className="radio-news__modal max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain">
-          <DialogHeader>
-            <DialogTitle className="font-display text-xl leading-tight">{selected?.titulo}</DialogTitle>
-          </DialogHeader>
-          {selected?.imagem && (
-            <img src={selected.imagem} alt={selected.titulo} className="w-full max-h-[360px] object-cover rounded-xl" />
-          )}
-          <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
-            {selected?.created_at && <span>Publicado em: {formatDate(selected.created_at)}</span>}
-            {selected?.fonte && <span>Fonte: {selected.fonte}</span>}
-            {selected?.updated_at && selected.updated_at !== selected.created_at && (
-              <span>Atualizado em: {formatDateTime(selected.updated_at)}</span>
-            )}
-          </div>
-
-          {selected && <ShareButtons url={shareUrl} title={selected.titulo} />}
-
-          {renderModalContent()}
-
-          {/* Link externo */}
-          {selected?.link_completo && (
-            <div className="mt-4 p-4 bg-muted rounded-xl">
-              <a
-                href={selected.link_completo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
-              >
-                <ExternalLink className="w-4 h-4" />
-                Acesse a matéria completa
-              </a>
-            </div>
-          )}
-
-          {selected && (
-            <div className="mt-4 pt-4 border-t border-border">
-              <ShareButtons url={shareUrl} title={selected.titulo} />
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
-    </>
+    </section>
   );
 };
 
