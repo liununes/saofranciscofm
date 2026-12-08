@@ -38,7 +38,7 @@ const ImageSlider = () => {
   const defaultChristmas = !hasSeasonalConfig && legacyChristmasSlides.length === 0
     ? DEFAULT_CHRISTMAS_MESSAGES.map(slide => ({ ...slide, season: 'christmas' }))
     : [];
-  const defaultNewYear = !hasSeasonalConfig && legacyChristmasSlides.length === 0
+  const defaultNewYear = !seasonalThemes.newyear
     ? DEFAULT_NEWYEAR_MESSAGES.map(slide => ({ ...slide, season: 'newyear' }))
     : [];
   const messages = [...enabledThemes, ...legacyMessages, ...defaultChristmas, ...defaultNewYear];
