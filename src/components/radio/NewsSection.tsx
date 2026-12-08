@@ -2,9 +2,17 @@ import { Link } from 'react-router-dom';
 import { Newspaper, ArrowRight } from 'lucide-react';
 import { useRadio } from '@/contexts/RadioContext';
 
-const formatDate = (dateStr?: string) => {
+const formatDateTime = (dateStr?: string) => {
   if (!dateStr) return '';
-  return new Date(dateStr).toLocaleDateString('pt-BR');
+  const date = new Date(dateStr);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toLocaleString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 };
 
 const NewsSection = () => {
@@ -18,13 +26,9 @@ const NewsSection = () => {
       </h2>
 
       <div className="radio-news__grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {config.noticias.map(n => (
-          <article key={n.id} className="radio-news__item">
-            <Link
-              to={`/noticia/${n.id}`}
-              className="radio-news__card-link group"
-              aria-label={`Ler notícia: ${n.titulo}`}
-            >
+        {config.noticias.map(n => {
+          const cardContent = (
+            <>
               <div className="radio-news__image">
                 {n.imagem ? (
                   <img src={n.imagem} alt={n.titulo} loading="lazy" />
@@ -41,18 +45,41 @@ const NewsSection = () => {
                   {n.resumo}
                 </p>
                 {n.created_at && (
-                  <p className="text-xs text-muted-foreground mt-2">{formatDate(n.created_at)}</p>
+                  <p className="radio-news__date text-xs text-muted-foreground mt-2">
+                    {formatDateTime(n.created_at)}
+                  </p>
                 )}
-                {n.fonte && (
-                  <p className="text-[11px] text-muted-foreground mt-1">Fonte: {n.fonte}</p>
-                )}
-                <span className="inline-flex items-center gap-1 text-sm text-primary font-medium mt-3">
-                  Ler notícia <ArrowRight className="w-3.5 h-3.5" />
+                <span className="radio-news__complete inline-flex items-center gap-1 text-sm text-primary font-medium mt-3">
+                  Matéria completa <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
-            </Link>
-          </article>
-        ))}
+            </>
+          );
+
+          return (
+            <article key={n.id} className="radio-news__item">
+              {n.link_completo ? (
+                <a
+                  href={n.link_completo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="radio-news__card-link group"
+                  aria-label={`Abrir matéria completa: ${n.titulo}`}
+                >
+                  {cardContent}
+                </a>
+              ) : (
+                <Link
+                  to={`/noticia/${n.id}`}
+                  className="radio-news__card-link group"
+                  aria-label={`Ler notícia: ${n.titulo}`}
+                >
+                  {cardContent}
+                </Link>
+              )}
+            </article>
+          );
+        })}
 
         {config.noticias.length === 0 && (
           <p className="text-sm text-muted-foreground text-center py-4">
