@@ -386,3 +386,122 @@ body { background:hsl(var(--radio-canvas)); }
 .radio-public-effects--christmas-radio .radio-modern-scene {
   opacity: .92;
 }
+
+
+/* Topo persistente em duas faixas: player acima, navegação abaixo */
+.radio-sticky-shell {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  isolation: isolate;
+  width: 100%;
+  box-shadow: 0 12px 30px -24px #00152b99;
+}
+.radio-sticky-shell .radio-player {
+  position: relative;
+  z-index: 2;
+  padding: .45rem 0;
+}
+.radio-sticky-shell .radio-player__inner {
+  width: min(100% - 2rem, 1360px);
+}
+.radio-sticky-shell .radio-player__eyebrow {
+  margin-bottom: .35rem;
+  font-size: .62rem;
+}
+.radio-sticky-shell .radio-player__inner > .flex {
+  max-width: 100%;
+  gap: .8rem;
+}
+.radio-sticky-shell .radio-player__panel {
+  min-height: 66px;
+  max-width: 680px;
+  padding: .45rem .75rem !important;
+  border-radius: 1rem !important;
+}
+.radio-sticky-shell .radio-player__panel > button:first-of-type {
+  width: 3.2rem;
+  height: 3.2rem;
+}
+.radio-sticky-shell .radio-header {
+  position: relative !important;
+  top: auto !important;
+  z-index: 1;
+  border-bottom: 0;
+  box-shadow: none;
+}
+.radio-sticky-shell .radio-header__inner {
+  min-height: 64px;
+}
+.radio-sticky-shell .radio-header nav a {
+  padding-block: .55rem;
+}
+.radio-slider-bleed {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.radio-slider-bleed .radio-slider {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  max-height: min(62vw, 590px);
+  aspect-ratio: 21 / 7;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.radio-slider-bleed .radio-slider img {
+  border-radius: 0 !important;
+  object-fit: cover;
+  object-position: center;
+}
+.radio-slider-bleed .radio-slider::after {
+  border-radius: 0;
+}
+#programacao, #noticias, #contato {
+  scroll-margin-top: 150px;
+}
+@media (max-width: 767px) {
+  .radio-sticky-shell .radio-player {
+    padding: .35rem 0;
+  }
+  .radio-sticky-shell .radio-player__inner {
+    width: calc(100% - 1rem);
+  }
+  .radio-sticky-shell .radio-player__eyebrow {
+    display: none;
+  }
+  .radio-sticky-shell .radio-player__inner > .flex {
+    gap: .35rem;
+  }
+  .radio-sticky-shell .radio-player__panel {
+    min-height: 54px;
+    padding: .35rem .5rem !important;
+    gap: .55rem !important;
+    border-radius: .85rem !important;
+  }
+  .radio-sticky-shell .radio-player__panel > button:first-of-type {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .radio-sticky-shell .radio-player__panel p {
+    font-size: .82rem;
+  }
+  .radio-sticky-shell .radio-header__inner {
+    min-height: 56px;
+  }
+  .radio-sticky-shell .radio-header__brand img {
+    max-height: 38px;
+  }
+  .radio-slider-bleed .radio-slider {
+    aspect-ratio: 16 / 8;
+    max-height: none;
+  }
+  #programacao, #noticias, #contato {
+    scroll-margin-top: 118px;
+  }
+}
