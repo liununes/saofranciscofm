@@ -19,7 +19,7 @@ const PublicSiteEffects = () => {
   // Configurações antigas também passam a usar o cenário natalino; não voltam às bolinhas 3D.
   const christmas=visual.style!=='radio';
   return (
-    <div className={`radio-public-effects ${christmas?'radio-public-effects--christmas':''} ${radio?'radio-public-effects--radio':''}`} aria-hidden="true" style={{ '--effect-opacity': opacity, '--effect-speed': `${Math.max(5,42-speed)}s` } as React.CSSProperties}>
+    <div className={`radio-public-effects ${christmas?'radio-public-effects--christmas':''} ${radio?'radio-public-effects--radio':''}`} aria-hidden="true" style={{ '--effect-opacity': opacity, '--effect-speed': `${Math.max(5,42-speed)}s`, '--effect-primary': visual.primary_color || '#168de8', '--effect-accent': visual.accent_color || '#ffc94b' } as React.CSSProperties}>
       {christmas && <div className="radio-christmas-scene">
         <div className="radio-christmas-lights">{Array.from({length:Math.max(12,count)},(_,i)=><i key={i} style={{'--light-index':i,'--light-count':Math.max(12,count)} as React.CSSProperties}/>)}</div>
         {Array.from({length:count},(_,i)=><span key={i} className="radio-christmas-snow" style={{'--x':positions[i],'--size':`${Math.max(7,size*.55+(i%4)*2)}px`,'--duration':`${Math.max(9,speed*.8+(i%6)*2)}s`,'--delay':delays[i],'--drift':`${((i%7)-3)*13}px`,'--rest-y':`${8+(i%7)*12}vh`} as React.CSSProperties}>{i%4===0?'✦':'❄'}</span>)}
