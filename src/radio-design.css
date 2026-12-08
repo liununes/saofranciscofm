@@ -909,3 +909,22 @@ body { background:hsl(var(--radio-canvas)); }
     font-size: .76rem !important;
   }
 }
+
+
+/* Link de matéria completa e data/hora dos cards de notícias */
+.radio-news__body .radio-news__complete {
+  display:inline-flex;
+  align-items:center;
+  gap:.25rem;
+  margin-top:.45rem !important;
+  padding-top:0 !important;
+  font-size:.75rem !important;
+  line-height:1.25 !important;
+  font-weight:700 !important;
+}
+.radio-news__body .radio-news__date {
+  margin-top:.35rem !important;
+  font-size:.68rem !important;
+  line-height:1.25 !important;
+  font-variant-numeric:tabular-nums;
+}
