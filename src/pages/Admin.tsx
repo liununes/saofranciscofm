@@ -3,7 +3,7 @@ import { useRadio } from '@/contexts/RadioContext';
 import { useAuth } from '@/hooks/useAuth';
 import { Link } from 'react-router-dom';
 import { isSupabaseConfigured, supabase } from '@/integrations/supabase/client';
-import { ArrowLeft, Radio, Music, Newspaper, Image, Users, MessageCircle, Palette, Trash2, Plus, Save, Mic, CalendarClock, Shield, LogOut, Eye, EyeOff, User, FileText, Globe, Phone, ToggleLeft, Megaphone, LayoutDashboard, Menu, Ticket, Sparkles, Copy, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, Radio, Music, Newspaper, Image, Users, MessageCircle, Palette, Trash2, Plus, Save, Mic, CalendarClock, Shield, LogOut, Eye, EyeOff, User, FileText, Globe, Phone, ToggleLeft, Megaphone, LayoutDashboard, Menu, Ticket, Sparkles, Copy, AlertTriangle, ChevronDown } from 'lucide-react';
 
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -123,6 +123,7 @@ const AdminPanel = () => {
   const [noticias, setNoticias] = useState<any[]>([]);
   const [patrocinadores, setPatrocinadores] = useState<any[]>([]);
   const [slides, setSlides] = useState<any[]>([]);
+  const [expandedSlideIds, setExpandedSlideIds] = useState<string[]>([]);
   const [paginas, setPaginas] = useState<any[]>([]);
   const [socialLinks, setSocialLinks] = useState<any[]>([]);
   const [publicidades, setPublicidades] = useState<any[]>([]);
@@ -557,7 +558,10 @@ const AdminPanel = () => {
     try {
       const { data, error } = await supabase.from('slide_imagens').insert({ imagem_url: '', ordem: slides.length, ativo: true }).select().single();
       if (error) throw error;
-      if (data) setSlides(prev => [...prev, data]);
+      if (data) {
+        setSlides(prev => [...prev, data]);
+        setExpandedSlideIds(prev => [...prev, data.id]);
+      }
       notifyPublicDataUpdated();
       toast.success('Slide criado.');
     } catch (error) { toast.error(`Erro ao criar slide: ${getSupabaseErrorMessage(error)}`); }
@@ -1287,7 +1291,24 @@ const AdminPanel = () => {
       <Card><CardContent className="pt-5 space-y-3">
         <div className="flex items-center justify-between gap-3"><div><h2 className="font-display font-bold text-xl text-foreground">Slides de imagem</h2><p className="text-sm text-muted-foreground">As imagens continuam ocupando toda a área do banner, sem textos ou artes sobrepostas.</p></div><Button onClick={addSlide} size="sm" className="gap-1"><Plus className="w-4 h-4" /> Adicionar imagem</Button></div>
         <ImageHint text="Imagem horizontal 1920×600 px ou 1600×500 px; será exibida preenchendo todo o banner" />
-        <div className="space-y-3">{slides.map((s, i) => <Card key={s.id}><CardContent className="pt-4 flex items-center gap-3"><span className="text-sm font-bold text-muted-foreground w-6">{i + 1}</span><div className="min-w-0 flex-1"><ImageUpload value={s.imagem_url} onChange={url => updateSlideImmediate(s.id, { imagem_url: url })} folder="slides" /><label className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><Switch checked={s.ativo !== false} onCheckedChange={ativo => updateSlideImmediate(s.id, { ativo })} /><span>{s.ativo !== false ? "Exibir no site" : "Oculto no site"}</span></label></div><Button variant="ghost" size="icon" onClick={() => deleteSlide(s.id)} className="text-destructive"><Trash2 className="w-4 h-4" /></Button></CardContent></Card>)}</div>
+        <div className="space-y-3">{slides.map((s, i) => {
+          const expanded = expandedSlideIds.includes(s.id);
+          return <Card key={s.id} className="overflow-hidden">
+            <div className="flex items-center gap-3 p-3">
+              <button type="button" onClick={() => setExpandedSlideIds(prev => expanded ? prev.filter(id => id !== s.id) : [...prev, s.id])} aria-expanded={expanded} className="flex min-w-0 flex-1 items-center gap-3 text-left rounded-md hover:bg-muted/50 transition-colors">
+                <span className="text-sm font-bold text-muted-foreground w-6 shrink-0">{i + 1}</span>
+                {s.imagem_url ? <img src={s.imagem_url} alt={`Prévia do slide ${i + 1}`} className="h-12 w-20 shrink-0 rounded object-cover bg-muted" /> : <span className="h-12 w-20 shrink-0 rounded bg-muted flex items-center justify-center text-xs text-muted-foreground">Sem imagem</span>}
+                <span className="min-w-0 flex-1"><span className="block text-sm font-semibold">Slide {i + 1}</span><span className="block text-xs text-muted-foreground">{s.ativo !== false ? "Visível no site" : "Oculto no site"} · {s.imagem_url ? "Imagem cadastrada" : "Adicionar imagem"}</span></span>
+                <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${expanded ? "rotate-180" : ""}`} />
+              </button>
+              <Button variant="ghost" size="icon" onClick={() => deleteSlide(s.id)} className="text-destructive shrink-0" aria-label={`Excluir slide ${i + 1}`}><Trash2 className="w-4 h-4" /></Button>
+            </div>
+            {expanded && <CardContent className="pt-0 pb-4 space-y-3">
+              <ImageUpload value={s.imagem_url} onChange={url => updateSlideImmediate(s.id, { imagem_url: url })} folder="slides" />
+              <label className="flex items-center gap-2 text-sm text-muted-foreground"><Switch checked={s.ativo !== false} onCheckedChange={ativo => updateSlideImmediate(s.id, { ativo })} /><span>{s.ativo !== false ? "Exibir no site" : "Oculto no site"}</span></label>
+            </CardContent>}
+          </Card>;
+        })}</div>
       </CardContent></Card>
     </div>
   );
