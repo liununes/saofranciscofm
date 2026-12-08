@@ -1,5 +1,5 @@
 import { Menu, X } from 'lucide-react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 
 const RadioHeader = () => {
@@ -28,7 +28,7 @@ const RadioHeader = () => {
   };
 
   return (
-    <header className="radio-header gradient-primary sticky top-0 z-50">
+    <header className="radio-header gradient-primary">
       <div className="radio-header__inner container mx-auto flex items-center justify-between py-3 px-4">
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-5">
