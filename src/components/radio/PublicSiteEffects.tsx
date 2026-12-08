@@ -1,13 +1,6 @@
 import { useLocation } from 'react-router-dom';
 import { useRadio } from '@/contexts/RadioContext';
 
-const paletteByStyle: Record<string, { ornament: string; shine: string; shade: string }[]> = {
-  ice: [{ ornament:'#b9eaff',shine:'#fff',shade:'#397da9' },{ ornament:'#e5f7ff',shine:'#fff',shade:'#7ca9c2' },{ ornament:'#a8d8f0',shine:'#fff',shade:'#356b91' }],
-  classic: [{ ornament:'#dc2639',shine:'#ffd1d5',shade:'#76101e' },{ ornament:'#17864c',shine:'#baffd2',shade:'#064d2b' },{ ornament:'#e9b72e',shine:'#fff1a6',shade:'#956000' }],
-  gold: [{ ornament:'#e5b84e',shine:'#fff6c9',shade:'#865512' },{ ornament:'#f6d98a',shine:'#fff',shade:'#9a6c22' }],
-  blue: [{ ornament:'#1684d8',shine:'#d6f3ff',shade:'#063e82' },{ ornament:'#a5dfff',shine:'#fff',shade:'#276caa' }],
-  snow: [{ ornament:'#f2fbff',shine:'#fff',shade:'#a8d7ed' }],
-};
 const positions=['3%','10%','17%','24%','31%','38%','45%','52%','59%','66%','73%','80%','87%','94%','7%','21%','35%','49%','63%','77%','91%','14%','43%','71%','96%','28%','57%','85%'];
 const delays=['-3s','-11s','-6s','-16s','-8s','-19s','-4s','-13s','-9s','-21s','-5s','-15s','-10s','-18s','-22s','-7s','-17s','-12s','-2s','-20s','-14s','-24s','-1s','-23s','-25s','-26s','-27s','-28s'];
 
