@@ -53,8 +53,6 @@ function getCurrentSeason(date = new Date()) {
 const ImageSlider = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [season, setSeason] = useState(() => getCurrentSeason());
-  const campaign = seasonalCampaigns.find(item => item.id === season) ?? seasonalCampaigns[0];
-  const SeasonIcon = campaign.icon;
 
   useEffect(() => {
     const timer = window.setInterval(() => setSeason(getCurrentSeason()), 60 * 60 * 1000);
@@ -71,6 +69,7 @@ const ImageSlider = () => {
   const activeCampaign = seasonalCampaigns[(seasonalCampaigns.findIndex(item => item.id === season) + currentIndex) % seasonalCampaigns.length];
   const ActiveIcon = activeCampaign.icon;
 
+  const seasonIndex = seasonalCampaigns.findIndex(item => item.id === season);
   const move = (direction: number) => {
     setCurrentIndex(index => (index + direction + seasonalCampaigns.length) % seasonalCampaigns.length);
   };
@@ -98,7 +97,7 @@ const ImageSlider = () => {
         {seasonalCampaigns.map((item, index) => (
           <button
             key={item.id}
-            onClick={() => setCurrentIndex(index)}
+            onClick={() => setCurrentIndex((index - seasonIndex + seasonalCampaigns.length) % seasonalCampaigns.length)}
             aria-label={`Mostrar tema de ${item.name.toLowerCase()}`}
             aria-current={item.id === activeCampaign.id ? 'true' : undefined}
             className={item.id === activeCampaign.id ? 'is-active' : ''}
