@@ -1183,14 +1183,22 @@ const AdminPanel = () => {
   );
 
   const DEFAULT_CHRISTMAS_MESSAGES = [
-    { id: 'natal-1', eyebrow: 'MENSAGEM DE NATAL', title: 'Que o Natal ilumine cada coração.', description: 'Que a paz, a esperança e o amor estejam presentes em todos os lares.', accent: 'Rádio São Francisco FM — 106,3', active: true },
-    { id: 'natal-2', eyebrow: 'TEMPO DE UNIÃO', title: 'O melhor presente é estar perto.', description: 'Neste Natal, que não faltem motivos para agradecer, sorrir e compartilhar.', accent: 'Uma rádio, muitas histórias.', active: true },
-    { id: 'natal-3', eyebrow: 'ESPERANÇA', title: 'Que a esperança renasça em cada família.', description: 'Que a união e o carinho façam morada em todos os lares.', accent: 'Sintonize 106,3 FM', active: true },
-    { id: 'natal-4', eyebrow: 'MENSAGEM ESPECIAL', title: 'Natal é tempo de renovar a fé.', description: 'Que a alegria desta época acompanhe você hoje e durante todo o novo ano.', accent: 'Rádio São Francisco — sempre com você', active: true },
-    { id: 'natal-5', eyebrow: 'FELIZ NATAL', title: 'Espalhe amor. Compartilhe bons momentos.', description: 'Que pequenos gestos se transformem em grandes lembranças.', accent: 'Feliz Natal, Itambacuri!', active: true },
+    { id: 'natal-1', eyebrow: 'PAZ E ESPERANÇA', title: 'FELIZ NATAL', active: true },
+    { id: 'natal-2', eyebrow: 'AMOR E UNIÃO', title: 'FELIZ NATAL', active: true },
+    { id: 'natal-3', eyebrow: 'FÉ E GRATIDÃO', title: 'FELIZ NATAL', active: true },
+    { id: 'natal-4', eyebrow: 'ALEGRIA EM FAMÍLIA', title: 'FELIZ NATAL', active: true },
+    { id: 'natal-5', eyebrow: 'TEMPO DE RENOVAR', title: 'FELIZ NATAL', active: true },
+  ];
+  const DEFAULT_NEWYEAR_MESSAGES = [
+    { id: 'ano-novo-1', eyebrow: 'NOVOS SONHOS', title: 'FELIZ ANO NOVO', active: true },
+    { id: 'ano-novo-2', eyebrow: 'NOVAS CONQUISTAS', title: 'FELIZ ANO NOVO', active: true },
+    { id: 'ano-novo-3', eyebrow: 'PAZ E PROSPERIDADE', title: 'FELIZ ANO NOVO', active: true },
+    { id: 'ano-novo-4', eyebrow: 'ESPERANÇA RENOVADA', title: 'FELIZ ANO NOVO', active: true },
+    { id: 'ano-novo-5', eyebrow: 'UM NOVO COMEÇO', title: 'FELIZ ANO NOVO', active: true },
   ];
   const THEME_DEFINITIONS = [
-    { id: 'christmas', label: 'Natal', description: 'Mensagens de Natal e fim de ano' },
+    { id: 'christmas', label: 'Natal', description: 'Feliz Natal, paz, amor e união' },
+    { id: 'newyear', label: 'Ano Novo', description: 'Feliz Ano Novo, esperança e novas conquistas' },
     { id: 'summer', label: 'Verão', description: 'Mensagens para a estação do verão' },
     { id: 'autumn', label: 'Outono', description: 'Mensagens para a estação do outono' },
     { id: 'winter', label: 'Inverno', description: 'Mensagens para a estação do inverno' },
@@ -1198,8 +1206,8 @@ const AdminPanel = () => {
   ];
   const savedThemes = rc.visual_config?.seasonalThemes || {};
   const getTheme = (id: string) => savedThemes[id] || {
-    enabled: id === 'christmas',
-    slides: id === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES : [],
+    enabled: id === 'christmas' || id === 'newyear',
+    slides: id === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES : id === 'newyear' ? DEFAULT_NEWYEAR_MESSAGES : [],
   };
   const updateTheme = (id: string, updates: any) => {
     const current = getTheme(id);
@@ -1208,8 +1216,8 @@ const AdminPanel = () => {
       const initializedThemes = Object.fromEntries(THEME_DEFINITIONS.map(def => [
         def.id,
         existingThemes[def.id] || {
-          enabled: def.id === 'christmas',
-          slides: def.id === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES : [],
+          enabled: def.id === 'christmas' || def.id === 'newyear',
+          slides: def.id === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES : def.id === 'newyear' ? DEFAULT_NEWYEAR_MESSAGES : [],
         },
       ]));
       return {
@@ -1229,10 +1237,8 @@ const AdminPanel = () => {
     const theme = getTheme(id);
     updateThemeSlides(id, [...(theme.slides || []), {
       id: `${id}-${Date.now()}`,
-      eyebrow: id === 'christmas' ? 'MENSAGEM DE NATAL' : 'MENSAGEM ESPECIAL',
+      eyebrow: id === 'christmas' ? 'PAZ E ESPERANÇA' : id === 'newyear' ? 'NOVOS SONHOS' : 'SUBTEMA',
       title: '',
-      description: '',
-      accent: 'Rádio São Francisco FM — 106,3',
       active: true,
     }]);
   };
@@ -1240,7 +1246,7 @@ const AdminPanel = () => {
     <div className="space-y-6">
       <Card><CardContent className="pt-5 space-y-2">
         <h2 className="font-display font-bold text-xl text-foreground">Temas especiais e sazonais</h2>
-        <p className="text-sm text-muted-foreground">Ative somente os temas que deseja exibir no site. Cada tema pode ter várias mensagens, que serão apresentadas em slides próprios. Neste momento, somente o Natal começa ativado.</p>
+        <p className="text-sm text-muted-foreground">Natal e Ano Novo ficam ativados juntos nesta época. Cada slide mostra somente o tema principal e seu subtema, com cores e animações próprias.</p>
       </CardContent></Card>
       {THEME_DEFINITIONS.map(themeDef => {
         const theme = getTheme(themeDef.id);
@@ -1271,10 +1277,7 @@ const AdminPanel = () => {
                       <Button variant="ghost" size="icon" onClick={() => updateThemeSlides(themeDef.id, themeSlides.filter((_: any, i: number) => i !== index))} className="text-destructive"><Trash2 className="w-4 h-4" /></Button>
                     </div>
                   </div>
-                  <div><Label>Chamada superior</Label><Input value={slide.eyebrow || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, eyebrow: e.target.value } : item))} placeholder="MENSAGEM ESPECIAL" /></div>
-                  <div><Label>Frase principal</Label><Input value={slide.title || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, title: e.target.value } : item))} placeholder="Sua frase principal" /></div>
-                  <div><Label>Texto complementar</Label><Textarea value={slide.description || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, description: e.target.value } : item))} rows={2} placeholder="Mensagem complementar" /></div>
-                  <div><Label>Assinatura</Label><Input value={slide.accent || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, accent: e.target.value } : item))} placeholder="Rádio São Francisco FM — 106,3" /></div>
+                  <div><Label>Subtema</Label><Input value={slide.eyebrow || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, eyebrow: e.target.value } : item))} placeholder="Ex.: PAZ E ESPERANÇA" /></div>
                 </div>
               ))}
             </CardContent>
