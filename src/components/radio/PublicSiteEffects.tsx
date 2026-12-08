@@ -25,7 +25,7 @@ const PublicSiteEffects = () => {
         {Array.from({length:count},(_,i)=><span key={i} className="radio-christmas-snow" style={{'--x':positions[i],'--size':`${Math.max(7,size*.55+(i%4)*2)}px`,'--duration':`${Math.max(9,speed*.8+(i%6)*2)}s`,'--delay':delays[i],'--drift':`${((i%7)-3)*13}px`,'--rest-y':`${8+(i%7)*12}vh`} as React.CSSProperties}>{i%4===0?'✦':'❄'}</span>)}
         {Array.from({length:Math.max(5,Math.round(count/3))},(_,i)=><span key={i} className="radio-christmas-star" style={{'--x':positions[(i*3)%positions.length],'--y':`${10+(i*17)%76}%`,'--delay':`${i*.7}s`} as React.CSSProperties}>✦</span>)}
         <div className="radio-christmas-icons">
-          {['🎅','🎄','🎁','🦌','🔔','🧦','⭐','🎄','🎁','❄️'].map((symbol,i)=><span key={i} style={{'--x':positions[(i*2+1)%positions.length],'--y':`${12+(i*19)%72}%`,'--delay':`${i*-.8}s`,'--float':`${4+(i%3)}s`} as React.CSSProperties}>{symbol}</span>)}
+          {['🎅','🎄','🎁','🦌','🔔','⛄','⭐','🎄','🎁','❄️','🧑‍🎄','🍬','🛷','☃️'].map((symbol,i)=><span key={i} style={{'--x':positions[(i*2+1)%positions.length],'--y':`${12+(i*19)%72}%`,'--delay':`${i*-.8}s`,'--float':`${4+(i%3)}s`} as React.CSSProperties}>{symbol}</span>)}
         </div>
       </div>}
       {radio && <div className="radio-modern-scene">
