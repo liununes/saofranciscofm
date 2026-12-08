@@ -100,7 +100,7 @@ const ImageSlider = () => {
   const themeTitle = themeTitles[season] || active.title || 'RÁDIO SÃO FRANCISCO';
 
   return (
-    <section className={`radio-promo-slider radio-promo-slider--${season}`} aria-label={themeTitle}>
+    <section className={`radio-promo-slider radio-promo-slider--${season} radio-promo-slider--${active.id}`} aria-label={themeTitle}>
       <div className="radio-promo-slider__art" aria-hidden="true">
         <span className="radio-promo-slider__orb radio-promo-slider__orb--one" />
         <span className="radio-promo-slider__orb radio-promo-slider__orb--two" />
