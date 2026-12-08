@@ -132,8 +132,8 @@ const NewsSection = () => {
                       {n.imagem ? <img src={n.imagem} alt={n.titulo} /> : <div className="radio-news__image-placeholder" aria-hidden="true" />}
                     </div>
                     <div className="radio-news__body flex-1 min-w-0">
-                      <h3 className="font-display font-semibold text-base text-foreground group-hover:text-primary transition-colors mb-1.5 line-clamp-2">{n.titulo}</h3>
-                      <p className="text-sm text-muted-foreground line-clamp-3">{n.resumo}</p>
+                      <h3 className="font-display font-semibold text-base text-foreground group-hover:text-primary transition-colors mb-1.5 break-words">{n.titulo}</h3>
+                      <p className="text-sm text-muted-foreground whitespace-pre-line break-words">{n.resumo}</p>
                       {n.created_at && <p className="text-xs text-muted-foreground mt-2">{formatDate(n.created_at)}</p>}
                       {n.fonte && <p className="text-[11px] text-muted-foreground mt-1">Fonte: {n.fonte}</p>}
                       <span className="inline-flex items-center gap-1 text-sm text-primary font-medium mt-2 group-hover:gap-2 transition-all">
@@ -166,7 +166,7 @@ const NewsSection = () => {
 
       {/* Modal */}
       <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
-        <DialogContent className="radio-news__modal max-w-2xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="radio-news__modal max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain">
           <DialogHeader>
             <DialogTitle className="font-display text-xl leading-tight">{selected?.titulo}</DialogTitle>
           </DialogHeader>
