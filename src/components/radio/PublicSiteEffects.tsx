@@ -19,13 +19,12 @@ const PublicSiteEffects = () => {
   if (privateRoute || !visual.enabled) return null;
 
   const count=Math.max(4,Math.min(28,Number(visual.quantity)||18));
-  const palette=paletteByStyle[visual.style]||paletteByStyle.classic;
   const speed=Math.max(8,Math.min(36,Number(visual.speed)||18));
   const size=Math.max(8,Math.min(32,Number(visual.size)||18));
   const opacity=Math.max(.2,Math.min(1,(Number(visual.intensity)||85)/100));
-  const christmas=visual.style==='christmas'||visual.style==='christmas-radio';
   const radio=visual.style==='radio'||visual.style==='christmas-radio';
-  const legacy=!christmas&&!radio;
+  // Configurações antigas também passam a usar o cenário natalino; não voltam às bolinhas 3D.
+  const christmas=visual.style!=='radio';
   return (
     <div className={`radio-public-effects ${christmas?'radio-public-effects--christmas':''} ${radio?'radio-public-effects--radio':''}`} aria-hidden="true" style={{ '--effect-opacity': opacity, '--effect-speed': `${Math.max(5,42-speed)}s` } as React.CSSProperties}>
       {christmas && <div className="radio-christmas-scene">
@@ -38,14 +37,6 @@ const PublicSiteEffects = () => {
         <div className="radio-spectrum radio-spectrum--left">{Array.from({length:18},(_,i)=><i key={i} style={{'--bar':i,'--bars':18,'--delay':`${i*-.11}s`} as React.CSSProperties}/>)}</div>
         <div className="radio-spectrum radio-spectrum--right">{Array.from({length:18},(_,i)=><i key={i} style={{'--bar':i,'--bars':18,'--delay':`${i*-.14}s`} as React.CSSProperties}/>)}</div>
         <div className="radio-signal-line"/>
-      </div>}
-      {legacy && <div className={`radio-holiday-layer radio-holiday-layer--${visual.style}`}>
-        {Array.from({length:count},(_,index)=>{
-          const colors=palette[index%palette.length];
-          const itemSize=Math.round(size*(.72+((index%4)*.12)));
-          const duration=Math.round(speed*(.78+((index%5)*.12)));
-          return <span key={index} className={visual.style==='snow'?'radio-holiday-flake':'radio-holiday-bauble'} style={{'--x':positions[index],'--rest-y':`${8+(index%7)*12}vh`,'--size':`${itemSize}px`,'--duration':`${duration}s`,'--delay':delays[index],'--drift':`${((index%7)-3)*7}px`,'--ornament':colors.ornament,'--shine':colors.shine,'--shade':colors.shade} as React.CSSProperties} />;
-        })}
       </div>}
       {visual.radio_details && !radio && <div className="radio-broadcast-details"><span className="radio-broadcast-wave radio-broadcast-wave--left" /><span className="radio-broadcast-wave radio-broadcast-wave--right" /></div>}
     </div>
