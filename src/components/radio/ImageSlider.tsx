@@ -98,12 +98,56 @@ const ImageSlider = () => {
         <span className="radio-promo-slider__soundwave" />
         <span className="radio-promo-slider__particles" />
         <div className="radio-promo-slider__decor" aria-hidden="true">
-          <span className="radio-promo-slider__hero-illustration" key={active.id}>
-            {(() => {
+          <span className={"radio-promo-slider__hero-illustration" + (active.id === "natal-6" ? " radio-promo-slider__hero-illustration--nativity" : "")} key={active.id}>
+            {active.id === "natal-6" ? (
+              <svg className="radio-nativity-scene" viewBox="0 0 600 500" role="img" aria-label="Presépio com o Menino Jesus na manjedoura, Maria, José, um boi, um jumento e uma ovelha">
+                <defs>
+                  <radialGradient id="nativityGlow"><stop offset="0" stopColor="#ffe9a6" stopOpacity=".95"/><stop offset="1" stopColor="#ffe9a6" stopOpacity="0"/></radialGradient>
+                  <linearGradient id="nativityWood" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#a86b3e"/><stop offset="1" stopColor="#56351f"/></linearGradient>
+                  <linearGradient id="nativityBlue" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#8fc8ed"/><stop offset="1" stopColor="#285b91"/></linearGradient>
+                  <linearGradient id="nativityRed" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b9794d"/><stop offset="1" stopColor="#713b2b"/></linearGradient>
+                </defs>
+                <ellipse cx="300" cy="260" rx="270" ry="225" fill="url(#nativityGlow)"/>
+                <path d="M300 25l12 27 29 3-22 19 7 29-26-15-26 15 7-29-22-19 29-3z" fill="#ffe7a0"/>
+                <path d="M105 180L300 48l195 132" fill="none" stroke="#5a3825" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M128 177v220M472 177v220" stroke="#795033" strokeWidth="17" strokeLinecap="round"/>
+                <path d="M150 178L300 78l150 100" fill="none" stroke="#c18a52" strokeWidth="9" strokeLinecap="round"/>
+                <path d="M165 185h270" stroke="#d5a66c" strokeWidth="7"/>
+                <path d="M190 392q-18-75 35-112 45-31 83 7 20 22 12 105z" fill="url(#nativityBlue)"/>
+                <circle cx="256" cy="232" r="35" fill="#dca879"/>
+                <path d="M218 236q-10-65 39-72 52 6 48 66-25-25-48-25-18 0-39 31" fill="#315c86"/>
+                <path d="M220 260q37 27 73 0" fill="none" stroke="#f1c99e" strokeWidth="7" strokeLinecap="round"/>
+                <path d="M355 392q-9-84 37-112 42-24 73 10 19 22 13 102z" fill="url(#nativityRed)"/>
+                <circle cx="407" cy="231" r="34" fill="#c98e61"/>
+                <path d="M373 225q-2-52 36-59 43 0 48 59-24-15-43-15-20 0-41 15" fill="#55402f"/>
+                <path d="M390 264q19 13 39 0" fill="none" stroke="#e6b58a" strokeWidth="6" strokeLinecap="round"/>
+                <path d="M263 355q37-45 75 0l-10 46h-58z" fill="#f2dfb5"/>
+                <path d="M280 358q18-19 37 0l-5 26h-27z" fill="#e5b56d"/>
+                <circle cx="299" cy="337" r="24" fill="#e9b982"/>
+                <path d="M278 335q3-31 24-31 23 2 23 31-21-10-47 0" fill="#c58c58"/>
+                <path d="M265 379l-22 27h113l-22-27" fill="none" stroke="#a87543" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M250 405h100l-14 23h-72z" fill="url(#nativityWood)"/>
+                <path d="M260 402l-22 35m104-35 22 35" stroke="#d2a06a" strokeWidth="9" strokeLinecap="round"/>
+                <ellipse cx="149" cy="383" rx="47" ry="31" fill="#b4ad92"/>
+                <path d="M110 390q-5-43 29-56 35-13 57 15l-4 48h-78z" fill="#8d8b78"/>
+                <path d="M122 348l-13-28 25 12m39 8 20-23-1 36" fill="#8d8b78" stroke="#6c6b5c" strokeWidth="8" strokeLinejoin="round"/>
+                <circle cx="177" cy="355" r="5" fill="#26231f"/>
+                <path d="M125 409v18m48-18v18" stroke="#6c6252" strokeWidth="9" strokeLinecap="round"/>
+                <ellipse cx="458" cy="389" rx="58" ry="36" fill="#5e5142"/>
+                <path d="M418 366q-13-38 12-49 23 0 26 32m17 1q13-37 35-26 15 19-3 43" fill="#756453" stroke="#4c4035" strokeWidth="7"/>
+                <circle cx="483" cy="373" r="5" fill="#f5d7a0"/>
+                <path d="M430 416v15m54-15v15" stroke="#44392e" strokeWidth="9" strokeLinecap="round"/>
+                <ellipse cx="300" cy="452" rx="75" ry="22" fill="#e6d8bd"/>
+                <path d="M245 448q-22-32 6-49 25-15 43 8 17-27 43-11 26 19 7 51" fill="#f4ead5" stroke="#d4c5aa" strokeWidth="5"/>
+                <circle cx="281" cy="414" r="4" fill="#4d443a"/><circle cx="323" cy="414" r="4" fill="#4d443a"/>
+                <path d="M294 430q8 8 16 0" fill="none" stroke="#9b8065" strokeWidth="4" strokeLinecap="round"/>
+                <path d="M80 452h440" stroke="#e8c88d" strokeOpacity=".55" strokeWidth="3"/>
+              </svg>
+            ) : (() => {
               const seasonSlides = messages.filter((slide: any) => slide.season === season);
               const slideIndex = Math.max(0, seasonSlides.findIndex((slide: any) => slide.id === active.id));
               const illustrations: Record<string, string[]> = {
-                christmas: ['🎅', '🎄', '🎁', '🔔', '🎀', '👶'],
+                christmas: ['🎅', '🎄', '🎁', '🔔', '🎀', ''],
                 newyear: ['🎆', '🥂', '🎇', '✨', '🎊'],
                 summer: ['☀️', '🏖️', '🌴', '🍉', '🌊'],
                 autumn: ['🍂', '🍁', '🌳', '🧣', '🍃'],
