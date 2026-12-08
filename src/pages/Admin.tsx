@@ -1201,6 +1201,33 @@ const AdminPanel = () => {
     { id: 'ano-novo-4', eyebrow: 'ESPERANÇA RENOVADA', title: 'Todo amanhecer carrega a possibilidade de fazer diferente.', description: 'Que a esperança renove as forças e nos inspire a construir dias melhores, juntos.', active: true },
     { id: 'ano-novo-5', eyebrow: 'UM NOVO COMEÇO', title: 'Que o futuro encontre em nós disposição para fazer o bem.', description: 'Que seja um ano de escolhas conscientes, gestos generosos e motivos verdadeiros para sorrir.', active: true },
   ];
+  const DEFAULT_SEASONAL_MESSAGES: Record<string, any[]> = {
+    summer: [
+      { id: 'verao-1', eyebrow: 'NOVOS HORIZONTES', title: 'Que o verão traga novos motivos para sorrir.', description: 'Dias mais leves, encontros especiais e a oportunidade de renovar a esperança tornam cada momento ainda mais valioso.' },
+      { id: 'verao-2', eyebrow: 'VALORIZE O PRESENTE', title: 'A vida também acontece nos pequenos momentos.', description: 'Um encontro, um abraço, uma boa conversa ou um amanhecer bonito podem transformar o nosso dia.' },
+      { id: 'verao-3', eyebrow: 'LUZ E ALEGRIA', title: 'Deixe o sol iluminar também os seus sonhos.', description: 'Que esta estação inspire novos começos, boas histórias e a alegria de aproveitar as coisas simples da vida.' },
+    ],
+    autumn: [
+      { id: 'outono-1', eyebrow: 'TEMPO DE RENOVAR', title: 'Algumas mudanças são necessárias para florescer de novo.', description: 'Assim como as folhas seguem seu ciclo, também podemos deixar para trás o que passou e abrir espaço para novas possibilidades.' },
+      { id: 'outono-2', eyebrow: 'O VALOR DO ESSENCIAL', title: 'A vida fica mais bonita quando aprendemos a valorizar o essencial.', description: 'Que o outono nos ensine a desacelerar, reconhecer as pequenas alegrias e agradecer pelo que realmente importa.' },
+      { id: 'outono-3', eyebrow: 'CADA FASE TEM SUA BELEZA', title: 'Toda estação tem sua beleza. Toda fase tem seu propósito.', description: 'As mudanças fazem parte da caminhada e podem trazer aprendizados, amadurecimento e novos caminhos.' },
+    ],
+    winter: [
+      { id: 'inverno-1', eyebrow: 'CALOR HUMANO', title: 'Que nunca falte calor onde a vida pede carinho.', description: 'A gentileza, uma palavra amiga e a presença de quem amamos aquecem até os dias mais frios.' },
+      { id: 'inverno-2', eyebrow: 'ESPERANÇA VIVA', title: 'Mesmo nos dias mais frios, a esperança continua viva.', description: 'Com serenidade, paciência e fé, encontramos forças para seguir. Nenhuma estação dura para sempre.' },
+      { id: 'inverno-3', eyebrow: 'ACOLHIMENTO', title: 'O melhor abrigo da vida é o carinho de quem está por perto.', description: 'Que não faltem cuidado, afeto e solidariedade para tornar a caminhada de todos mais acolhedora.' },
+    ],
+    spring: [
+      { id: 'primavera-1', eyebrow: 'TEMPO DE FLORESCER', title: 'Que a vida floresça em cada novo amanhecer.', description: 'Que esta estação renove os sonhos, fortaleça a esperança e nos inspire a cultivar o que faz bem.' },
+      { id: 'primavera-2', eyebrow: 'NO SEU TEMPO', title: 'Não tenha medo de florescer no seu próprio tempo.', description: 'Cada pessoa tem seu caminho e seu ritmo. O importante é continuar crescendo e acreditando nas possibilidades.' },
+      { id: 'primavera-3', eyebrow: 'RECOMEÇOS', title: 'Depois de cada inverno, a vida encontra um jeito de florescer.', description: 'Sempre existe espaço para renovar a coragem, espalhar gentileza e descobrir novas razões para viver.' },
+    ],
+  };
+  const defaultSlidesForTheme = (id: string) =>
+    id === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES :
+    id === 'newyear' ? DEFAULT_NEWYEAR_MESSAGES :
+    DEFAULT_SEASONAL_MESSAGES[id] || [];
+
   const THEME_DEFINITIONS = [
     { id: 'christmas', label: 'Natal', description: 'Feliz Natal, paz, amor e união' },
     { id: 'newyear', label: 'Ano Novo', description: 'Feliz Ano Novo, esperança e novas conquistas' },
@@ -1210,9 +1237,12 @@ const AdminPanel = () => {
     { id: 'spring', label: 'Primavera', description: 'Mensagens para a estação da primavera' },
   ];
   const savedThemes = rc.visual_config?.seasonalThemes || {};
-  const getTheme = (id: string) => savedThemes[id] || {
-    enabled: id === 'christmas' || id === 'newyear',
-    slides: id === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES : id === 'newyear' ? DEFAULT_NEWYEAR_MESSAGES : [],
+  const getTheme = (id: string) => {
+    const saved = savedThemes[id];
+    return {
+      enabled: saved ? Boolean(saved.enabled) : id === 'christmas' || id === 'newyear',
+      slides: saved?.slides?.length ? saved.slides : defaultSlidesForTheme(id),
+    };
   };
   const updateTheme = (id: string, updates: any) => {
     const current = getTheme(id);
@@ -1220,9 +1250,12 @@ const AdminPanel = () => {
       const existingThemes = prev.visual_config?.seasonalThemes || {};
       const initializedThemes = Object.fromEntries(THEME_DEFINITIONS.map(def => [
         def.id,
-        existingThemes[def.id] || {
+        existingThemes[def.id] ? {
+          ...existingThemes[def.id],
+          slides: existingThemes[def.id].slides?.length ? existingThemes[def.id].slides : defaultSlidesForTheme(def.id),
+        } : {
           enabled: def.id === 'christmas' || def.id === 'newyear',
-          slides: def.id === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES : def.id === 'newyear' ? DEFAULT_NEWYEAR_MESSAGES : [],
+          slides: defaultSlidesForTheme(def.id),
         },
       ]));
       return {
