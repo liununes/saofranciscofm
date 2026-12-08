@@ -89,6 +89,7 @@ export interface RadioConfig {
   logo_tamanho: number;
   patrocinador_alinhamento: 'left' | 'center' | 'right';
   tema: 'claro' | 'escuro' | 'moderno';
+  visual_config: { enabled: boolean; style: string; quantity: number; speed: number; size: number; intensity: number; radio_details: boolean };
   musica_atual: string;
   whatsapp_numero: string;
   whatsapp_mensagem: string;
@@ -149,6 +150,7 @@ const defaultConfig: RadioConfig = {
   logo_tamanho: 80,
   patrocinador_alinhamento: 'center',
   tema: 'claro',
+  visual_config: { enabled: true, style: 'ice', quantity: 14, speed: 18, size: 16, intensity: 75, radio_details: true },
   musica_atual: '',
   whatsapp_numero: '553335112000',
   whatsapp_mensagem: 'Olá! Quero fazer um pedido musical! 🎵',
@@ -270,6 +272,7 @@ export const RadioProvider = ({ children }: { children: ReactNode }) => {
         logo_tamanho: fromDatabase(rc?.logo_tamanho, 80),
         patrocinador_alinhamento: fromDatabase(rc?.patrocinador_alinhamento as any, 'center'),
         tema: fromDatabase(rc?.tema as any, 'claro'),
+        visual_config: fromDatabase(rc?.visual_config as RadioConfig['visual_config'], prev.visual_config),
         musica_atual: fromDatabase(rc?.musica_atual, ''),
         whatsapp_numero: fromDatabase(rc?.whatsapp_numero, prev.whatsapp_numero),
         whatsapp_mensagem: fromDatabase(rc?.whatsapp_mensagem, prev.whatsapp_mensagem),
