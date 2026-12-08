@@ -74,7 +74,7 @@ const Programacao = () => {
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="font-display font-bold text-foreground truncate">{prog.nome}</h3>
+                      <h3 className="font-display font-bold text-foreground break-words whitespace-normal">{prog.nome}</h3>
                       {isCurrent && (
                         <span className="text-[10px] font-bold uppercase bg-primary text-primary-foreground px-2 py-0.5 rounded-full animate-pulse">
                           AO VIVO
