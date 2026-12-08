@@ -14,6 +14,7 @@ import Sobre from "./pages/Sobre";
 import Programacao from "./pages/Programacao";
 import NotFound from "./pages/NotFound";
 import PublicSiteEffects from "./components/radio/PublicSiteEffects";
+import RadioPersistentPlayer from "./components/radio/RadioPersistentPlayer";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ const App = () => (
           <BrowserRouter>
             <AnalyticsTracker />
             <PublicSiteEffects />
+            <RadioPersistentPlayer />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/sobre" element={<Sobre />} />
