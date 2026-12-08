@@ -3,18 +3,18 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useRadio } from '@/contexts/RadioContext';
 
 const DEFAULT_CHRISTMAS_MESSAGES = [
-  { id: 'natal-1', eyebrow: 'PAZ E ESPERANÇA', title: 'FELIZ NATAL' },
-  { id: 'natal-2', eyebrow: 'AMOR E UNIÃO', title: 'FELIZ NATAL' },
-  { id: 'natal-3', eyebrow: 'FÉ E GRATIDÃO', title: 'FELIZ NATAL' },
-  { id: 'natal-4', eyebrow: 'ALEGRIA EM FAMÍLIA', title: 'FELIZ NATAL' },
-  { id: 'natal-5', eyebrow: 'TEMPO DE RENOVAR', title: 'FELIZ NATAL' },
+  { id: 'natal-1', eyebrow: 'PAZ E ESPERANÇA', title: 'Que a luz do Natal renove a esperança em cada coração.', description: 'Que a paz encontre espaço em nossos lares e que o amor seja o maior presente compartilhado.' },
+  { id: 'natal-2', eyebrow: 'AMOR E UNIÃO', title: 'O verdadeiro sentido do Natal está em estar presente.', description: 'Mais do que presentes, que possamos oferecer carinho, compreensão e tempo a quem amamos.' },
+  { id: 'natal-3', eyebrow: 'FÉ E GRATIDÃO', title: 'Que a fé seja a luz que ilumina novos caminhos.', description: 'Que a gratidão pelas pequenas bênçãos transforme este Natal em um momento de paz e renovação.' },
+  { id: 'natal-4', eyebrow: 'ALEGRIA EM FAMÍLIA', title: 'Que nunca faltem motivos para reunir quem faz bem.', description: 'São os gestos simples, os abraços sinceros e a união que tornam esta época inesquecível.' },
+  { id: 'natal-5', eyebrow: 'TEMPO DE RENOVAR', title: 'Natal é tempo de espalhar bondade e recomeçar.', description: 'Que a mensagem de amor desta data permaneça viva em nossas atitudes durante todo o ano.' },
 ];
 const DEFAULT_NEWYEAR_MESSAGES = [
-  { id: 'ano-novo-1', eyebrow: 'NOVOS SONHOS', title: 'FELIZ ANO NOVO' },
-  { id: 'ano-novo-2', eyebrow: 'NOVAS CONQUISTAS', title: 'FELIZ ANO NOVO' },
-  { id: 'ano-novo-3', eyebrow: 'PAZ E PROSPERIDADE', title: 'FELIZ ANO NOVO' },
-  { id: 'ano-novo-4', eyebrow: 'ESPERANÇA RENOVADA', title: 'FELIZ ANO NOVO' },
-  { id: 'ano-novo-5', eyebrow: 'UM NOVO COMEÇO', title: 'FELIZ ANO NOVO' },
+  { id: 'ano-novo-1', eyebrow: 'NOVOS SONHOS', title: 'Que o novo ano traga coragem para realizar novos sonhos.', description: 'Que cada dia seja uma oportunidade de recomeçar com fé, esperança e determinação.' },
+  { id: 'ano-novo-2', eyebrow: 'NOVAS CONQUISTAS', title: 'Um novo ciclo começa com a força de acreditar.', description: 'Que os desafios se transformem em aprendizado e cada conquista seja motivo de gratidão.' },
+  { id: 'ano-novo-3', eyebrow: 'PAZ E PROSPERIDADE', title: 'Que a paz seja presença constante em todos os lares.', description: 'Desejamos um ano de saúde, união, trabalho digno e prosperidade compartilhada.' },
+  { id: 'ano-novo-4', eyebrow: 'ESPERANÇA RENOVADA', title: 'Todo amanhecer carrega a possibilidade de fazer diferente.', description: 'Que a esperança renove as forças e nos inspire a construir dias melhores, juntos.' },
+  { id: 'ano-novo-5', eyebrow: 'UM NOVO COMEÇO', title: 'Que o futuro encontre em nós disposição para fazer o bem.', description: 'Que seja um ano de escolhas conscientes, gestos generosos e motivos verdadeiros para sorrir.' },
 ];
 
 const ImageSlider = () => {
@@ -25,11 +25,16 @@ const ImageSlider = () => {
   const legacyChristmasSlides = Array.isArray(visual.promoTextSlides) ? visual.promoTextSlides : [];
   const enabledThemes = Object.entries(seasonalThemes)
     .filter(([, theme]: [string, any]) => theme?.enabled === true)
-    .flatMap(([themeId, theme]: [string, any]) =>
-      (Array.isArray(theme.slides) ? theme.slides : [])
-        .filter((slide: any) => slide.active !== false && (slide.title || slide.description))
-        .map((slide: any, index: number) => ({ ...slide, season: themeId, id: slide.id || `${themeId}-${index}` })),
-    );
+    .flatMap(([themeId, theme]: [string, any]) => {
+      const defaults = themeId === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES : themeId === 'newyear' ? DEFAULT_NEWYEAR_MESSAGES : [];
+      return (Array.isArray(theme.slides) ? theme.slides : [])
+        .filter((slide: any) => slide.active !== false && (slide.title || slide.description || slide.eyebrow))
+        .map((slide: any, index: number) => {
+          const legacyTitle = slide.title === 'FELIZ NATAL' || slide.title === 'FELIZ ANO NOVO';
+          const fallback = legacyTitle ? defaults[index % Math.max(defaults.length, 1)] : undefined;
+          return { ...fallback, ...slide, title: legacyTitle ? fallback?.title : slide.title, description: legacyTitle && !slide.description ? fallback?.description : slide.description, season: themeId, id: slide.id || `${themeId}-${index}` };
+        });
+    });
   const hasSeasonalConfig = Object.keys(seasonalThemes).length > 0;
   const legacyMessages = !hasSeasonalConfig && legacyChristmasSlides.length
     ? legacyChristmasSlides.filter((slide: any) => slide.active !== false && (slide.title || slide.description))
@@ -88,8 +93,9 @@ const ImageSlider = () => {
     <section className={`radio-promo-slider radio-promo-slider--${season}`} aria-label={themeTitle}>
       <div className="radio-promo-slider__art" aria-hidden="true"><span className="radio-promo-slider__orb radio-promo-slider__orb--one" /><span className="radio-promo-slider__orb radio-promo-slider__orb--two" /><span className="radio-promo-slider__soundwave" /><span className="radio-promo-slider__particles" /></div>
       <div className="radio-promo-slider__content" key={active.id}>
-        <div className="radio-promo-slider__eyebrow">{active.eyebrow || 'MENSAGEM ESPECIAL'}</div>
-        <h2>{themeTitle}</h2>
+        <div className="radio-promo-slider__eyebrow">{themeTitle} · {active.eyebrow || 'MENSAGEM ESPECIAL'}</div>
+        <h2>{active.title || themeTitle}</h2>
+        {active.description && <p className="radio-promo-slider__closing">{active.description}</p>}
       </div>
       {items.length > 1 && <>
         <button onClick={() => move(-1)} aria-label="Mensagem anterior" className="radio-promo-slider__arrow radio-promo-slider__arrow--prev"><ChevronLeft /></button>
