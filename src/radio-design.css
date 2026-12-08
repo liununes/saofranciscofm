@@ -365,3 +365,24 @@ body { background:hsl(var(--radio-canvas)); }
   .radio-news__item .radio-news__body { padding: .95rem; }
   .radio-news__modal { width: calc(100vw - 1rem) !important; max-width: none !important; }
 }
+
+
+/* Cores natalinas mais presentes no fundo fixo */
+.radio-christmas-scene {
+  background:
+    radial-gradient(ellipse at 8% 22%, rgb(205 24 48 / .18), transparent 32%),
+    radial-gradient(ellipse at 92% 32%, rgb(20 145 73 / .19), transparent 34%),
+    radial-gradient(ellipse at 50% 100%, rgb(255 190 35 / .13), transparent 42%);
+}
+.radio-christmas-icons span {
+  filter: drop-shadow(0 3px 7px #00152ecc) drop-shadow(0 0 13px #ffcf5acc);
+}
+.radio-christmas-lights i {
+  filter: saturate(1.45) brightness(1.18);
+}
+.radio-christmas-star {
+  color: #fff06a;
+}
+.radio-public-effects--christmas-radio .radio-modern-scene {
+  opacity: .92;
+}
