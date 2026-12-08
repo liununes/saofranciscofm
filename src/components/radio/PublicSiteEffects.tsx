@@ -31,7 +31,7 @@ const PublicSiteEffects = () => {
           const colors=palette[index%palette.length];
           const itemSize=Math.round(size*(.72+((index%4)*.12)));
           const duration=Math.round(speed*(.78+((index%5)*.12)));
-          return <span key={index} className={visual.style==='snow'?'radio-holiday-flake':'radio-holiday-bauble'} style={{'--x':positions[index],'--size':`${itemSize}px`,'--duration':`${duration}s`,'--delay':delays[index],'--drift':`${((index%7)-3)*7}px`,'--ornament':colors.ornament,'--shine':colors.shine,'--shade':colors.shade} as React.CSSProperties} />;
+          return <span key={index} className={visual.style==='snow'?'radio-holiday-flake':'radio-holiday-bauble'} style={{'--x':positions[index],'--rest-y':`${8+(index%7)*12}vh`,'--size':`${itemSize}px`,'--duration':`${duration}s`,'--delay':delays[index],'--drift':`${((index%7)-3)*7}px`,'--ornament':colors.ornament,'--shine':colors.shine,'--shade':colors.shade} as React.CSSProperties} />;
         })}
       </div>
     </div>
