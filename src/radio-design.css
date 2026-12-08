@@ -245,3 +245,23 @@ body { background:hsl(var(--radio-canvas)); }
 .radio-spectrum i{background:linear-gradient(180deg,var(--effect-accent,#ffc94b),#ffb72d 55%,var(--effect-primary,#168de8))}
 .radio-spectrum i:nth-child(3n){background:linear-gradient(180deg,#8de5ff,var(--effect-primary,#168de8))}
 .radio-signal-line{background:linear-gradient(90deg,transparent,var(--effect-primary,#168de8) 20%,var(--effect-accent,#ffc94b) 50%,var(--effect-primary,#168de8) 80%,transparent)}
+
+
+/* Natal com cores vivas e personagens visíveis */
+.radio-public-effects--christmas .radio-christmas-scene{opacity:1!important}
+.radio-public-effects--christmas-radio .radio-christmas-scene{opacity:1!important}
+.radio-christmas-lights{height:58px;padding:0 1%;border-top:3px solid #f5d37a}
+.radio-christmas-lights:before{height:48px;border-bottom:3px solid #f5d37a}
+.radio-christmas-lights i{top:23px;width:13px;height:19px;background:#ffe45c;box-shadow:0 0 12px 5px #ffe45ccc,0 0 30px 9px #ffbd3b88;animation-duration:1.25s}
+.radio-christmas-lights i:nth-child(3n){background:#24e0ff;box-shadow:0 0 14px 5px #24e0ffdd,0 0 30px 9px #24caff99}
+.radio-christmas-lights i:nth-child(3n + 1){background:#ff3e54;box-shadow:0 0 14px 5px #ff3e54dd,0 0 30px 9px #ff334499}
+.radio-christmas-lights i:nth-child(4n){background:#56f28b;box-shadow:0 0 14px 5px #56f28bdd,0 0 30px 9px #20d96b99}
+.radio-christmas-snow{font-weight:900;color:#fff;text-shadow:0 0 5px #fff,0 0 16px #83dfff,0 0 26px #38bfff;opacity:.98}
+.radio-christmas-snow:nth-of-type(3n){color:#ffdc4e;text-shadow:0 0 7px #ffea86,0 0 18px #ff9f22}
+.radio-christmas-star{font-size:clamp(17px,2vw,30px);color:#ffe34f;text-shadow:0 0 8px #fff0a3,0 0 22px #ffb52b,0 0 36px #ff7b24}
+.radio-christmas-icons{position:absolute;inset:0;pointer-events:none}
+.radio-christmas-icons span{position:absolute;left:var(--x);top:var(--y);font-size:clamp(25px,3vw,44px);line-height:1;filter:drop-shadow(0 3px 5px #00152e99) drop-shadow(0 0 9px #ffcf5a99);animation:radio-xmas-character var(--float) ease-in-out var(--delay) infinite alternate;will-change:transform}
+.radio-christmas-icons span:nth-child(4n + 1){font-size:clamp(31px,3.8vw,54px)}
+.radio-christmas-icons span:nth-child(3n){filter:drop-shadow(0 3px 5px #00152e99) drop-shadow(0 0 12px #ff425b99)}
+@keyframes radio-xmas-character{from{transform:translate3d(-5px,-8px,0) rotate(-8deg)}to{transform:translate3d(8px,10px,0) rotate(8deg)}}
+@media(max-width:767px){.radio-christmas-lights i{width:10px;height:15px}.radio-christmas-icons span{font-size:25px}.radio-christmas-icons span:nth-child(4n + 1){font-size:32px}}
