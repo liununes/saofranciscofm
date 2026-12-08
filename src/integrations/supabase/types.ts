@@ -532,18 +532,21 @@ export type Database = {
       }
       slide_imagens: {
         Row: {
+          ativo: boolean
           created_at: string
           id: string
           imagem_url: string
           ordem: number
         }
         Insert: {
+          ativo?: boolean
           created_at?: string
           id?: string
           imagem_url: string
           ordem?: number
         }
         Update: {
+          ativo?: boolean
           created_at?: string
           id?: string
           imagem_url?: string
