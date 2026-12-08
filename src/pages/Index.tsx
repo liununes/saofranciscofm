@@ -41,9 +41,12 @@ const Index = () => {
 
   const bgStyle = useMemo(() => {
     const style: React.CSSProperties = {};
-    if (config.cor_fundo) style.backgroundColor = config.cor_fundo;
+    const themeEffectsEnabled = config.visual_config?.enabled !== false;
+    // Mantém o fundo transparente quando os efeitos públicos estão ativos,
+    // permitindo que o mesmo tema configurado no painel apareça desde o topo da página inicial.
+    if (!themeEffectsEnabled && config.cor_fundo) style.backgroundColor = config.cor_fundo;
     if (config.cor_texto) style.color = config.cor_texto;
-    if (config.imagem_fundo) {
+    if (!themeEffectsEnabled && config.imagem_fundo) {
       style.backgroundImage = `url(${config.imagem_fundo})`;
       style.backgroundRepeat = 'no-repeat';
       if (config.imagem_fundo_modo === 'cover') {
@@ -61,7 +64,7 @@ const Index = () => {
       }
     }
     return style;
-  }, [config.cor_fundo, config.cor_texto, config.imagem_fundo, config.imagem_fundo_modo]);
+  }, [config.visual_config?.enabled, config.cor_fundo, config.cor_texto, config.imagem_fundo, config.imagem_fundo_modo]);
 
   return (
     <div className="radio-page min-h-screen" style={bgStyle}>
