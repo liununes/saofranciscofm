@@ -555,7 +555,7 @@ const AdminPanel = () => {
   };
   const addSlide = async () => {
     try {
-      const { data, error } = await supabase.from('slide_imagens').insert({ imagem_url: '', ordem: slides.length }).select().single();
+      const { data, error } = await supabase.from('slide_imagens').insert({ imagem_url: '', ordem: slides.length, ativo: true }).select().single();
       if (error) throw error;
       if (data) setSlides(prev => [...prev, data]);
       notifyPublicDataUpdated();
@@ -1284,7 +1284,7 @@ const AdminPanel = () => {
       <Card><CardContent className="pt-5 space-y-3">
         <div className="flex items-center justify-between gap-3"><div><h2 className="font-display font-bold text-xl text-foreground">Slides de imagem</h2><p className="text-sm text-muted-foreground">As imagens continuam ocupando toda a área do banner, sem textos ou artes sobrepostas.</p></div><Button onClick={addSlide} size="sm" className="gap-1"><Plus className="w-4 h-4" /> Adicionar imagem</Button></div>
         <ImageHint text="Imagem horizontal 1920×600 px ou 1600×500 px; será exibida preenchendo todo o banner" />
-        <div className="space-y-3">{slides.map((s, i) => <Card key={s.id}><CardContent className="pt-4 flex items-center gap-3"><span className="text-sm font-bold text-muted-foreground w-6">{i + 1}</span><div className="min-w-0 flex-1"><ImageUpload value={s.imagem_url} onChange={url => updateSlideImmediate(s.id, { imagem_url: url })} folder="slides" /></div><Button variant="ghost" size="icon" onClick={() => deleteSlide(s.id)} className="text-destructive"><Trash2 className="w-4 h-4" /></Button></CardContent></Card>)}</div>
+        <div className="space-y-3">{slides.map((s, i) => <Card key={s.id}><CardContent className="pt-4 flex items-center gap-3"><span className="text-sm font-bold text-muted-foreground w-6">{i + 1}</span><div className="min-w-0 flex-1"><ImageUpload value={s.imagem_url} onChange={url => updateSlideImmediate(s.id, { imagem_url: url })} folder="slides" /><label className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><Switch checked={s.ativo !== false} onCheckedChange={ativo => updateSlideImmediate(s.id, { ativo })} /><span>{s.ativo !== false ? "Exibir no site" : "Oculto no site"}</span></label></div><Button variant="ghost" size="icon" onClick={() => deleteSlide(s.id)} className="text-destructive"><Trash2 className="w-4 h-4" /></Button></CardContent></Card>)}</div>
       </CardContent></Card>
     </div>
   );
