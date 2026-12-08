@@ -1182,37 +1182,99 @@ const AdminPanel = () => {
     </div>
   );
 
-  const promoTextSlides = Array.isArray(rc.visual_config?.promoTextSlides) ? rc.visual_config.promoTextSlides : [];
-  const updatePromoTextSlides = (next: any[]) => setRc((prev: any) => ({ ...prev, visual_config: { ...(prev.visual_config || {}), promoTextSlides: next } }));
-  const addPromoTextSlide = () => updatePromoTextSlides([...promoTextSlides, { id: `text-${Date.now()}`, eyebrow: 'MENSAGEM ESPECIAL', title: 'Escreva sua mensagem', description: '', accent: 'Rádio São Francisco FM — 106,3', active: true }]);
+  const DEFAULT_CHRISTMAS_MESSAGES = [
+    { id: 'natal-1', eyebrow: 'MENSAGEM DE NATAL', title: 'Que o Natal ilumine cada coração.', description: 'Que a paz, a esperança e o amor estejam presentes em todos os lares.', accent: 'Rádio São Francisco FM — 106,3', active: true },
+    { id: 'natal-2', eyebrow: 'TEMPO DE UNIÃO', title: 'O melhor presente é estar perto.', description: 'Neste Natal, que não faltem motivos para agradecer, sorrir e compartilhar.', accent: 'Uma rádio, muitas histórias.', active: true },
+    { id: 'natal-3', eyebrow: 'ESPERANÇA', title: 'Que a esperança renasça em cada família.', description: 'Que a união e o carinho façam morada em todos os lares.', accent: 'Sintonize 106,3 FM', active: true },
+    { id: 'natal-4', eyebrow: 'MENSAGEM ESPECIAL', title: 'Natal é tempo de renovar a fé.', description: 'Que a alegria desta época acompanhe você hoje e durante todo o novo ano.', accent: 'Rádio São Francisco — sempre com você', active: true },
+    { id: 'natal-5', eyebrow: 'FELIZ NATAL', title: 'Espalhe amor. Compartilhe bons momentos.', description: 'Que pequenos gestos se transformem em grandes lembranças.', accent: 'Feliz Natal, Itambacuri!', active: true },
+  ];
+  const THEME_DEFINITIONS = [
+    { id: 'christmas', label: 'Natal', description: 'Mensagens de Natal e fim de ano' },
+    { id: 'summer', label: 'Verão', description: 'Mensagens para a estação do verão' },
+    { id: 'autumn', label: 'Outono', description: 'Mensagens para a estação do outono' },
+    { id: 'winter', label: 'Inverno', description: 'Mensagens para a estação do inverno' },
+    { id: 'spring', label: 'Primavera', description: 'Mensagens para a estação da primavera' },
+  ];
+  const savedThemes = rc.visual_config?.seasonalThemes || {};
+  const getTheme = (id: string) => savedThemes[id] || {
+    enabled: id === 'christmas',
+    slides: id === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES : [],
+  };
+  const updateTheme = (id: string, updates: any) => {
+    const current = getTheme(id);
+    setRc((prev: any) => ({
+      ...prev,
+      visual_config: {
+        ...(prev.visual_config || {}),
+        seasonalThemes: {
+          ...(prev.visual_config?.seasonalThemes || {}),
+          [id]: { ...current, ...updates },
+        },
+      },
+    }));
+  };
+  const updateThemeSlides = (id: string, next: any[]) => updateTheme(id, { slides: next });
+  const addThemeSlide = (id: string) => {
+    const theme = getTheme(id);
+    updateThemeSlides(id, [...(theme.slides || []), {
+      id: `${id}-${Date.now()}`,
+      eyebrow: id === 'christmas' ? 'MENSAGEM DE NATAL' : 'MENSAGEM ESPECIAL',
+      title: '',
+      description: '',
+      accent: 'Rádio São Francisco FM — 106,3',
+      active: true,
+    }]);
+  };
   const renderSlides = () => (
     <div className="space-y-6">
-      <Card><CardContent className="pt-5 space-y-3">
-        <div><h2 className="font-display font-bold text-xl text-foreground">Temas sazonais</h2><p className="text-sm text-muted-foreground">Escolha o tema visual das mensagens. Os temas ficam cadastrados aqui no painel, como as datas comemorativas, e não criam slides de imagem.</p></div>
-        <Label>Estação ou tema atual</Label>
-        <Select value={rc.visual_config?.seasonalTheme || 'auto'} onValueChange={v => setRc({ ...rc, visual_config: { ...(rc.visual_config || {}), seasonalTheme: v } })}>
-          <SelectTrigger><SelectValue /></SelectTrigger><SelectContent>
-            <SelectItem value="auto">Automático conforme o calendário</SelectItem>
-            <SelectItem value="summer">Verão</SelectItem><SelectItem value="autumn">Outono</SelectItem><SelectItem value="winter">Inverno</SelectItem><SelectItem value="spring">Primavera</SelectItem>
-            <SelectItem value="holiday">Natal / Fim de ano</SelectItem>
-          </SelectContent>
-        </Select>
+      <Card><CardContent className="pt-5 space-y-2">
+        <h2 className="font-display font-bold text-xl text-foreground">Temas especiais e sazonais</h2>
+        <p className="text-sm text-muted-foreground">Ative somente os temas que deseja exibir no site. Cada tema pode ter várias mensagens, que serão apresentadas em slides próprios. Neste momento, somente o Natal começa ativado.</p>
       </CardContent></Card>
+      {THEME_DEFINITIONS.map(themeDef => {
+        const theme = getTheme(themeDef.id);
+        const themeSlides = theme.slides || [];
+        return (
+          <Card key={themeDef.id}>
+            <CardHeader className="pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div><CardTitle className="text-lg">{themeDef.label}</CardTitle><p className="text-xs text-muted-foreground mt-1">{themeDef.description}</p></div>
+                <div className="flex items-center gap-2">
+                  <span className={`text-xs font-semibold ${theme.enabled ? 'text-green-600' : 'text-muted-foreground'}`}>{theme.enabled ? 'ATIVADO' : 'DESATIVADO'}</span>
+                  <Switch checked={Boolean(theme.enabled)} onCheckedChange={enabled => updateTheme(themeDef.id, { enabled })} />
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm text-muted-foreground">{themeSlides.length} mensagem(ns) cadastrada(s)</p>
+                <Button onClick={() => addThemeSlide(themeDef.id)} size="sm" variant="outline" className="gap-1"><Plus className="w-4 h-4" /> Nova mensagem</Button>
+              </div>
+              {themeSlides.length === 0 && <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">Nenhuma mensagem cadastrada neste tema. Ele não exibirá conteúdo até receber mensagens.</p>}
+              {themeSlides.map((slide: any, index: number) => (
+                <div key={slide.id || index} className="rounded-lg border border-border p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-semibold text-sm">Mensagem {index + 1}</span>
+                    <div className="flex items-center gap-3">
+                      <label className="flex items-center gap-2 text-xs text-muted-foreground"><Checkbox checked={slide.active !== false} onCheckedChange={v => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, active: Boolean(v) } : item))} /> Exibir</label>
+                      <Button variant="ghost" size="icon" onClick={() => updateThemeSlides(themeDef.id, themeSlides.filter((_: any, i: number) => i !== index))} className="text-destructive"><Trash2 className="w-4 h-4" /></Button>
+                    </div>
+                  </div>
+                  <div><Label>Chamada superior</Label><Input value={slide.eyebrow || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, eyebrow: e.target.value } : item))} placeholder="MENSAGEM ESPECIAL" /></div>
+                  <div><Label>Frase principal</Label><Input value={slide.title || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, title: e.target.value } : item))} placeholder="Sua frase principal" /></div>
+                  <div><Label>Texto complementar</Label><Textarea value={slide.description || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, description: e.target.value } : item))} rows={2} placeholder="Mensagem complementar" /></div>
+                  <div><Label>Assinatura</Label><Input value={slide.accent || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, accent: e.target.value } : item))} placeholder="Rádio São Francisco FM — 106,3" /></div>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        );
+      })}
       <Card><CardContent className="pt-5 space-y-3">
-        <div className="flex items-center justify-between gap-3"><div><h2 className="font-display font-bold text-xl text-foreground">Slides de imagem</h2><p className="text-sm text-muted-foreground">As imagens ocupam toda a área do banner, como antes, sem texto ou arte sobreposta.</p></div><Button onClick={addSlide} size="sm" className="gap-1"><Plus className="w-4 h-4" /> Adicionar imagem</Button></div>
+        <div className="flex items-center justify-between gap-3"><div><h2 className="font-display font-bold text-xl text-foreground">Slides de imagem</h2><p className="text-sm text-muted-foreground">As imagens continuam ocupando toda a área do banner, sem textos ou artes sobrepostas.</p></div><Button onClick={addSlide} size="sm" className="gap-1"><Plus className="w-4 h-4" /> Adicionar imagem</Button></div>
         <ImageHint text="Imagem horizontal 1920×600 px ou 1600×500 px; será exibida preenchendo todo o banner" />
         <div className="space-y-3">{slides.map((s, i) => <Card key={s.id}><CardContent className="pt-4 flex items-center gap-3"><span className="text-sm font-bold text-muted-foreground w-6">{i + 1}</span><div className="min-w-0 flex-1"><ImageUpload value={s.imagem_url} onChange={url => updateSlideImmediate(s.id, { imagem_url: url })} folder="slides" /></div><Button variant="ghost" size="icon" onClick={() => deleteSlide(s.id)} className="text-destructive"><Trash2 className="w-4 h-4" /></Button></CardContent></Card>)}</div>
-      </CardContent></Card>
-      <Card><CardContent className="pt-5 space-y-4">
-        <div className="flex items-center justify-between gap-3"><div><h2 className="font-display font-bold text-xl text-foreground">Slides de mensagens</h2><p className="text-sm text-muted-foreground">Mensagens aparecem em slides próprios, sem imagem cadastrada por baixo. Você pode editar, criar e ativar ou desativar cada frase.</p></div><Button onClick={addPromoTextSlide} size="sm" className="gap-1"><Plus className="w-4 h-4" /> Nova mensagem</Button></div>
-        {promoTextSlides.length === 0 && <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">Nenhuma mensagem personalizada cadastrada. O site exibirá mensagens especiais padrão de Natal até você cadastrar as suas.</p>}
-        {promoTextSlides.map((slide: any, index: number) => <div key={slide.id || index} className="rounded-lg border border-border p-4 space-y-3">
-          <div className="flex items-center justify-between"><span className="font-semibold text-sm">Mensagem {index + 1}</span><div className="flex items-center gap-3"><label className="flex items-center gap-2 text-xs text-muted-foreground"><Checkbox checked={slide.active !== false} onCheckedChange={v => updatePromoTextSlides(promoTextSlides.map((item: any, i: number) => i === index ? { ...item, active: Boolean(v) } : item))} /> Exibir</label><Button variant="ghost" size="icon" onClick={() => updatePromoTextSlides(promoTextSlides.filter((_: any, i: number) => i !== index))} className="text-destructive"><Trash2 className="w-4 h-4" /></Button></div></div>
-          <div><Label>Chamada superior</Label><Input value={slide.eyebrow || ''} onChange={e => updatePromoTextSlides(promoTextSlides.map((item: any, i: number) => i === index ? { ...item, eyebrow: e.target.value } : item))} placeholder="MENSAGEM DE NATAL" /></div>
-          <div><Label>Frase principal</Label><Input value={slide.title || ''} onChange={e => updatePromoTextSlides(promoTextSlides.map((item: any, i: number) => i === index ? { ...item, title: e.target.value } : item))} placeholder="Sua frase principal" /></div>
-          <div><Label>Texto complementar</Label><Textarea value={slide.description || ''} onChange={e => updatePromoTextSlides(promoTextSlides.map((item: any, i: number) => i === index ? { ...item, description: e.target.value } : item))} rows={2} placeholder="Mensagem complementar" /></div>
-          <div><Label>Assinatura</Label><Input value={slide.accent || ''} onChange={e => updatePromoTextSlides(promoTextSlides.map((item: any, i: number) => i === index ? { ...item, accent: e.target.value } : item))} placeholder="Rádio São Francisco FM — 106,3" /></div>
-        </div>)}
       </CardContent></Card>
     </div>
   );
