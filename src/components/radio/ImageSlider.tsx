@@ -27,7 +27,8 @@ const ImageSlider = () => {
   const { config } = useRadio();
   const [currentIndex, setCurrentIndex] = useState(0);
   const visual = config.visual_config || ({} as any);
-  const season = visual.seasonalTheme || getCurrentSeason();
+  const configuredSeason = visual.seasonalTheme || 'auto';
+  const season = configuredSeason === 'auto' ? getCurrentSeason() : configuredSeason;
   const textSlides = Array.isArray(visual.promoTextSlides) ? visual.promoTextSlides : [];
   const messages = textSlides.length ? textSlides.filter((slide: any) => slide.active !== false && (slide.title || slide.description)) : DEFAULT_CHRISTMAS_MESSAGES;
   const imageSlides = (config.slide_imagens || []).filter(slide => slide.imagem).sort((a, b) => a.ordem - b.ordem);
