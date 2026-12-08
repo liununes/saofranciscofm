@@ -1473,3 +1473,173 @@ body { background:hsl(var(--radio-canvas)); }
     margin-bottom:.45rem;
   }
 }
+
+
+/* RESPONSIVIDADE MOBILE — slides sempre visíveis, sem cortes de conteúdo */
+@media (max-width: 767px) {
+  .radio-promo-slider {
+    display:flex!important;
+    align-items:flex-end!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:540px!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    overflow:hidden!important;
+    border-radius:0!important;
+  }
+  .radio-promo-slider__art {
+    position:absolute!important;
+    inset:0!important;
+    z-index:0!important;
+    overflow:hidden!important;
+  }
+  .radio-promo-slider__content {
+    position:relative!important;
+    inset:auto!important;
+    z-index:3!important;
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:205px 1.15rem 3.6rem!important;
+    transform:none!important;
+    text-align:left!important;
+    animation:none!important;
+  }
+  .radio-promo-slider__eyebrow {
+    display:inline-flex!important;
+    max-width:100%!important;
+    white-space:normal!important;
+    margin:0 0 .8rem!important;
+    padding:.38rem .65rem!important;
+    font-size:.65rem!important;
+    line-height:1.35!important;
+    letter-spacing:.07em!important;
+  }
+  .radio-promo-slider__content h2 {
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+    font-size:clamp(1.55rem,7.2vw,2.15rem)!important;
+    line-height:1.12!important;
+    letter-spacing:-.035em!important;
+    overflow-wrap:anywhere!important;
+    text-wrap:pretty!important;
+  }
+  .radio-promo-slider__closing {
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:.7rem 0 0!important;
+    font-size:clamp(.84rem,3.6vw,1rem)!important;
+    line-height:1.42!important;
+    overflow-wrap:anywhere!important;
+  }
+  .radio-promo-slider__decor {
+    position:absolute!important;
+    inset:0!important;
+    z-index:1!important;
+    overflow:hidden!important;
+    pointer-events:none!important;
+  }
+  .radio-promo-slider__decor .radio-promo-slider__hero-illustration {
+    position:absolute!important;
+    top:12px!important;
+    right:12px!important;
+    left:auto!important;
+    bottom:auto!important;
+    display:grid!important;
+    place-items:center!important;
+    width:clamp(8rem,42vw,11.5rem)!important;
+    height:clamp(8rem,42vw,11.5rem)!important;
+    font-size:clamp(6.5rem,34vw,9.5rem)!important;
+    line-height:1!important;
+    opacity:1!important;
+    transform:none!important;
+    animation:none!important;
+  }
+  .radio-promo-slider__decor .radio-promo-slider__hero-illustration--nativity {
+    top:8px!important;
+    right:50%!important;
+    width:min(78vw,270px)!important;
+    height:190px!important;
+    transform:translateX(50%)!important;
+    font-size:initial!important;
+  }
+  .radio-promo-slider__arrow {
+    z-index:5!important;
+    top:50%!important;
+    width:36px!important;
+    height:36px!important;
+  }
+  .radio-promo-slider__arrow--prev {left:.45rem!important}
+  .radio-promo-slider__arrow--next {right:.45rem!important}
+  .radio-promo-slider__pagination {
+    z-index:5!important;
+    left:50%!important;
+    bottom:1rem!important;
+    transform:translateX(-50%)!important;
+  }
+  .radio-promo-slider--natal-6 {
+    min-height:590px!important;
+  }
+  .radio-promo-slider--natal-6 .radio-promo-slider__content {
+    width:100%!important;
+    padding:205px 1.1rem 3.6rem!important;
+  }
+  .radio-promo-slider--natal-6 .radio-promo-slider__content h2 {
+    font-size:clamp(1.45rem,6.5vw,1.95rem)!important;
+    line-height:1.13!important;
+  }
+  .radio-promo-slider--natal-6 .radio-promo-slider__closing {
+    font-size:clamp(.82rem,3.4vw,.96rem)!important;
+    line-height:1.4!important;
+  }
+
+  .radio-slider {
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:1/1!important;
+    overflow:hidden!important;
+    border-radius:0!important;
+  }
+  .radio-slider>img {
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    background:#071d3c!important;
+  }
+  .radio-slider__arrow {width:36px!important;height:36px!important}
+  .radio-slider__arrow--prev {left:.5rem!important}
+  .radio-slider__arrow--next {right:.5rem!important}
+  .radio-slider__pagination {bottom:.65rem!important}
+}
+
+/* Em celulares na horizontal, preservar leitura sem ocupar a tela inteira. */
+@media (max-width: 767px) and (orientation: landscape) and (max-height: 500px) {
+  .radio-promo-slider,
+  .radio-promo-slider--natal-6 {
+    min-height:390px!important;
+  }
+  .radio-promo-slider__content {
+    padding-top:145px!important;
+    padding-bottom:3.2rem!important;
+  }
+  .radio-promo-slider__decor .radio-promo-slider__hero-illustration {
+    width:7.5rem!important;
+    height:7.5rem!important;
+    font-size:6rem!important;
+  }
+  .radio-promo-slider__decor .radio-promo-slider__hero-illustration--nativity {
+    width:210px!important;
+    height:135px!important;
+  }
+}
