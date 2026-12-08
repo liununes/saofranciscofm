@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRadio } from '@/contexts/RadioContext';
-import { Play, Pause, Volume2, VolumeX, Phone } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, Phone, Instagram, Facebook, Youtube, Smartphone, Apple, Link as LinkIcon, Globe } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
 import {
   Dialog,
@@ -13,6 +13,16 @@ import { toast } from 'sonner';
 import { getPlayableStreamingUrl, getSupabaseErrorMessage } from '@/lib/supabaseUtils';
 
 type StreamSource = 'primary' | 'backup';
+
+const SOCIAL_ICON_MAP: Record<string, React.ComponentType<any>> = {
+  instagram: Instagram,
+  facebook: Facebook,
+  youtube: Youtube,
+  smartphone: Smartphone,
+  apple: Apple,
+  link: LinkIcon,
+  globe: Globe,
+};
 
 const RadioPlayer = () => {
   const { config, isLive, setIsListening } = useRadio();
@@ -217,6 +227,7 @@ const RadioPlayer = () => {
     setIsMuted(audio.muted);
   };
 
+  const activeSocialLinks = config.social_links.filter(s => s.ativo && s.url);
   const logoSize = config.logo_tamanho || 80;
   const logoPos = config.logo_posicao || 'left';
   const extraPos = config.logo_extra_posicao || 'right';
@@ -326,7 +337,7 @@ const RadioPlayer = () => {
             <img src={config.logo_extra} alt="Logo Extra" style={{ height: `${logoSize}px` }} className="object-contain flex-shrink-0 drop-shadow-lg" />
           )}
 
-          {config.visibilidade_telefone && config.telefone_contato && config.telefone_posicao === 'player' && (
+          {config.visibilidade_telefone && config.telefone_contato && (
             <a href={`tel:${config.telefone_contato.replace(/\D/g, '')}`} className="flex items-center gap-2 bg-primary-foreground/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors flex-shrink-0">
               <Phone className="w-5 h-5 text-secondary" />
               <div className="text-primary-foreground">
@@ -334,6 +345,27 @@ const RadioPlayer = () => {
                 <p className="font-display font-bold text-lg leading-tight">{config.telefone_contato}</p>
               </div>
             </a>
+          )}
+
+          {activeSocialLinks.length > 0 && (
+            <div className="radio-player__social flex items-center gap-1.5 flex-shrink-0">
+              {activeSocialLinks.map(s => {
+                const IconComp = SOCIAL_ICON_MAP[s.icone] || Globe;
+                return (
+                  <a
+                    key={s.id}
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.nome}
+                    title={s.nome}
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary-foreground/15 bg-primary-foreground/10 text-primary-foreground transition-colors hover:bg-primary-foreground/20"
+                  >
+                    <IconComp className="h-5 w-5" />
+                  </a>
+                );
+              })}
+            </div>
           )}
         </div>
       </div>
