@@ -97,13 +97,21 @@ const ImageSlider = () => {
         <span className="radio-promo-slider__soundwave" />
         <span className="radio-promo-slider__particles" />
         <div className="radio-promo-slider__decor" aria-hidden="true">
-          {(season === 'christmas' ? ['✦','❄','🎄','✧','❄','🔔','✦','🎁'] :
-            season === 'newyear' ? ['✦','✧','🎆','✦','🎇','✧','✦','🎆'] :
-            season === 'summer' ? ['☀','✦','🌴','☼','✧','🌊','☀','✦'] :
-            season === 'autumn' ? ['🍂','🍁','✧','🍂','🍁','✦','🍂','🍁'] :
-            season === 'winter' ? ['❄','❅','❆','❄','✧','❅','❄','❆'] :
-            season === 'spring' ? ['🌸','🌼','🌷','✿','🌸','🌺','🌼','✿'] : ['✦','✧','✦','✧'])
-            .map((symbol, index) => <span key={index} style={{ '--decor-index': index } as React.CSSProperties}>{symbol}</span>)}
+          <span className="radio-promo-slider__hero-illustration" key={active.id}>
+            {(() => {
+              const seasonSlides = messages.filter((slide: any) => slide.season === season);
+              const slideIndex = Math.max(0, seasonSlides.findIndex((slide: any) => slide.id === active.id));
+              const illustrations: Record<string, string[]> = {
+                christmas: ['🎅', '🎄', '🎁', '🔔', ' wreath '],
+                newyear: ['🎆', '🥂', '🎇', '✨', '🎊'],
+                summer: ['☀️', '🏖️', '🌴', '🍉', '🌊'],
+                autumn: ['🍂', '🍁', '🌳', '🧣', '🍃'],
+                winter: ['⛄', '❄️', '🧤', '☕', '🏔️'],
+                spring: ['🌷', '🌻', '🦋', '🌸', '🌼'],
+              };
+              return illustrations[season]?.[slideIndex % illustrations[season].length] || '✨';
+            })()}
+          </span>
         </div>
       </div>
       <div className="radio-promo-slider__content" key={active.id}>
