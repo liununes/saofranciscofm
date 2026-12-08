@@ -218,7 +218,6 @@ export const RadioProvider = ({ children }: { children: ReactNode }) => {
   const [onlineCount, setOnlineCount] = useState(1);
   const [presenceData, setPresenceData] = useState<any[]>([]);
   const [isListening, setIsListening] = useState(false);
-  const [locationInfo, setLocationInfo] = useState({ city: 'Desconhecido', region: '' });
 
   const fetchData = useCallback(async () => {
     try {
@@ -400,18 +399,8 @@ export const RadioProvider = ({ children }: { children: ReactNode }) => {
     window.addEventListener('storage', handleStorage);
     window.addEventListener('sao-francisco-fm:data-updated', handleDataUpdated);
 
-    const locationTimer = window.setTimeout(() => {
-      fetch('https://ipapi.co/json/')
-        .then(res => res.json())
-        .then(data => {
-          if (data.city) setLocationInfo({ city: data.city, region: data.region });
-        })
-        .catch(() => { });
-    }, 2000);
-
     return () => {
       window.clearInterval(interval);
-      window.clearTimeout(locationTimer);
       window.removeEventListener('focus', handleFocus);
       document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('storage', handleStorage);
