@@ -1015,3 +1015,56 @@ body { background:hsl(var(--radio-canvas)); }
  .radio-promo-slider__sparkles i:nth-child(1){right:16%;top:8%}
 }
 @media(prefers-reduced-motion:reduce){.radio-promo-slider__image,.radio-promo-slider__sparkles i{animation:none!important;transition:none!important}.radio-promo-slider__content{animation:none!important}}
+
+
+/* Ajuste final do slider: a arte é exibida sozinha, sem texto duplicado por cima. */
+.radio-promo-slider{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/5;
+  min-height:0;
+  max-height:430px;
+  overflow:hidden;
+  background:#071d3c;
+}
+.radio-promo-slider__media{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#071d3c;
+}
+.radio-promo-slider__image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:contain;
+  object-position:center;
+  opacity:0;
+  transform:none;
+  transition:opacity .8s ease;
+}
+.radio-promo-slider__image.is-active{
+  opacity:1;
+  transform:none;
+}
+.radio-promo-slider__shade,
+.radio-promo-slider__content,
+.radio-promo-slider__frequency,
+.radio-promo-slider__sparkles,
+.radio-promo-slider__bottom-line{
+  display:none!important;
+}
+.radio-promo-slider__arrow{z-index:2}
+.radio-promo-slider__pagination{z-index:2}
+@media(max-width:767px){
+  .radio-promo-slider{
+    aspect-ratio:16/7;
+    min-height:0;
+    max-height:230px;
+  }
+  .radio-promo-slider__image{object-fit:contain}
+}
