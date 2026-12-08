@@ -1415,3 +1415,17 @@ body { background:hsl(var(--radio-canvas)); }
     height:clamp(9rem,42vw,14rem)!important;
   }
 }
+
+
+/* Identidade própria para as mensagens institucionais da emissora */
+.radio-promo-slider--radio .radio-promo-slider__art{
+  background:radial-gradient(ellipse at 82% 24%,#ffd15a88,transparent 25%),linear-gradient(112deg,#071d35 0%,#07558a 52%,#087e91 100%);
+}
+.radio-promo-slider--radio .radio-promo-slider__eyebrow{
+  border-color:#ffd15aaa;
+  background:#ffd15a22;
+  color:#ffe7a0;
+}
+.radio-promo-slider--radio .radio-promo-slider__hero-illustration{
+  filter:drop-shadow(0 12px 24px #00152b88)!important;
+}
