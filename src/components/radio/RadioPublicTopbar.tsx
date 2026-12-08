@@ -6,10 +6,17 @@ const RadioPublicTopbar = () => {
   const { config } = useRadio();
 
   return (
-    <div className="radio-sticky-shell">
-      {config.visibilidade_player && <div id="programacao"><RadioPlayer /></div>}
+    <>
+      {config.visibilidade_player && (
+        <>
+          <div className="radio-player-fixed">
+            <div id="radio-player-top"><RadioPlayer /></div>
+          </div>
+          <div className="radio-player-spacer" aria-hidden="true" />
+        </>
+      )}
       <RadioHeader />
-    </div>
+    </>
   );
 };
 
