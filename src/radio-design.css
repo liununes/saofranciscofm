@@ -202,4 +202,4 @@ body { background:hsl(var(--radio-canvas)); }
 .radio-broadcast-wave--left{left:-42px}.radio-broadcast-wave--right{right:-42px;top:62%}
 .radio-player::after{content:"";position:absolute;right:clamp(1rem,5vw,4rem);top:50%;width:100px;height:36px;transform:translateY(-50%);opacity:.16;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 4px,hsl(var(--radio-gold)) 4px 6px,transparent 6px 10px);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
 @media(max-width:767px){.radio-broadcast-wave{width:34px;height:110px;opacity:.08}.radio-player::after{width:54px;height:24px;right:.8rem}}
-@media(prefers-reduced-motion:reduce){.radio-public-effects{display:none}.radio-holiday-bauble,.radio-holiday-flake{animation:none}}
+@media(prefers-reduced-motion:reduce){.radio-public-effects{display:block!important}.radio-public-effects .radio-holiday-bauble,.radio-public-effects .radio-holiday-flake{animation:none!important;top:var(--rest-y,12vh)!important;transform:none!important}}
