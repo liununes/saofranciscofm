@@ -27,6 +27,7 @@ const NewsSection = () => {
 
       <div className="radio-news__grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {config.noticias.map(n => {
+          const isExternal = Boolean(n.link_completo?.trim());
           const cardContent = (
             <>
               <div className="radio-news__image">
@@ -41,16 +42,14 @@ const NewsSection = () => {
                 <h3 className="font-display font-semibold text-base text-foreground group-hover:text-primary transition-colors mb-1.5 break-words">
                   {n.titulo}
                 </h3>
-                <p className="text-sm text-muted-foreground whitespace-pre-line break-words">
-                  {n.resumo}
-                </p>
                 {n.created_at && (
                   <p className="radio-news__date text-xs text-muted-foreground mt-2">
                     {formatDateTime(n.created_at)}
                   </p>
                 )}
                 <span className="radio-news__complete inline-flex items-center gap-1 text-sm text-primary font-medium mt-3">
-                  Matéria completa <ArrowRight className="w-3.5 h-3.5" />
+                  {isExternal ? 'Ler' : 'Matéria completa'}
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
             </>
@@ -58,13 +57,13 @@ const NewsSection = () => {
 
           return (
             <article key={n.id} className="radio-news__item">
-              {n.link_completo ? (
+              {isExternal ? (
                 <a
                   href={n.link_completo}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="radio-news__card-link group"
-                  aria-label={`Abrir matéria completa: ${n.titulo}`}
+                  aria-label={`Ler matéria: ${n.titulo}`}
                 >
                   {cardContent}
                 </a>
@@ -72,7 +71,7 @@ const NewsSection = () => {
                 <Link
                   to={`/noticia/${n.id}`}
                   className="radio-news__card-link group"
-                  aria-label={`Ler notícia: ${n.titulo}`}
+                  aria-label={`Matéria completa: ${n.titulo}`}
                 >
                   {cardContent}
                 </Link>
