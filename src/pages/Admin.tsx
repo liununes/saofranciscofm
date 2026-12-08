@@ -124,6 +124,7 @@ const AdminPanel = () => {
   const [patrocinadores, setPatrocinadores] = useState<any[]>([]);
   const [slides, setSlides] = useState<any[]>([]);
   const [expandedSlideIds, setExpandedSlideIds] = useState<string[]>([]);
+  const [expandedThemeIds, setExpandedThemeIds] = useState<string[]>([]);
   const [paginas, setPaginas] = useState<any[]>([]);
   const [socialLinks, setSocialLinks] = useState<any[]>([]);
   const [publicidades, setPublicidades] = useState<any[]>([]);
@@ -1255,20 +1256,24 @@ const AdminPanel = () => {
       {THEME_DEFINITIONS.map(themeDef => {
         const theme = getTheme(themeDef.id);
         const themeSlides = theme.slides || [];
+        const expanded = expandedThemeIds.includes(themeDef.id);
         return (
-          <Card key={themeDef.id}>
+          <Card key={themeDef.id} className="overflow-hidden">
             <CardHeader className="pb-3">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div><CardTitle className="text-lg">{themeDef.label}</CardTitle><p className="text-xs text-muted-foreground mt-1">{themeDef.description}</p></div>
-                <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
+                <button type="button" onClick={() => setExpandedThemeIds(prev => expanded ? prev.filter(id => id !== themeDef.id) : [...prev, themeDef.id])} aria-expanded={expanded} className="flex min-w-0 flex-1 items-center gap-3 text-left rounded-md hover:bg-muted/50 transition-colors">
+                  <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${expanded ? "rotate-180" : ""}`} />
+                  <span className="min-w-0"><span className="block font-display font-bold text-lg">{themeDef.label}</span><span className="block text-xs text-muted-foreground mt-1">{themeDef.description} · {themeSlides.length} mensagem(ns)</span></span>
+                </button>
+                <div className="flex items-center gap-2 shrink-0">
                   <span className={`text-xs font-semibold ${theme.enabled ? 'text-green-600' : 'text-muted-foreground'}`}>{theme.enabled ? 'ATIVADO' : 'DESATIVADO'}</span>
                   <Switch checked={Boolean(theme.enabled)} onCheckedChange={enabled => updateTheme(themeDef.id, { enabled })} />
                 </div>
               </div>
             </CardHeader>
-            <CardContent className="space-y-4">
+            {expanded && <CardContent className="space-y-4 pt-0">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-sm text-muted-foreground">{themeSlides.length} mensagem(ns) cadastrada(s)</p>
+                <p className="text-sm text-muted-foreground">Mensagens deste tema</p>
                 <Button onClick={() => addThemeSlide(themeDef.id)} size="sm" variant="outline" className="gap-1"><Plus className="w-4 h-4" /> Nova mensagem</Button>
               </div>
               {themeSlides.length === 0 && <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">Nenhuma mensagem cadastrada neste tema. Ele não exibirá conteúdo até receber mensagens.</p>}
@@ -1282,11 +1287,11 @@ const AdminPanel = () => {
                     </div>
                   </div>
                   <div><Label>Subtema</Label><Input value={slide.eyebrow || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, eyebrow: e.target.value } : item))} placeholder="Ex.: PAZ E ESPERANÇA" /></div>
-                  <div><Label>Frase principal (destaque grande)</Label><Textarea value={slide.title || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, title: e.target.value } : item))} rows={2} placeholder="Escreva uma mensagem marcante para o slide" /></div>
-                  <div><Label>Frase de fechamento (reflexão)</Label><Textarea value={slide.description || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, description: e.target.value } : item))} rows={2} placeholder="Finalize com uma mensagem reflexiva" /></div>
+                  <div><Label>Frase principal</Label><Textarea value={slide.title || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, title: e.target.value } : item))} rows={2} placeholder="Escreva a mensagem principal" /></div>
+                  <div><Label>Frase de fechamento / reflexão</Label><Textarea value={slide.description || ''} onChange={e => updateThemeSlides(themeDef.id, themeSlides.map((item: any, i: number) => i === index ? { ...item, description: e.target.value } : item))} rows={2} placeholder="Escreva uma reflexão para concluir a mensagem" /></div>
                 </div>
               ))}
-            </CardContent>
+            </CardContent>}
           </Card>
         );
       })}
