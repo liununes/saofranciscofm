@@ -1193,6 +1193,7 @@ const AdminPanel = () => {
     { id: 'natal-3', eyebrow: 'FÉ E GRATIDÃO', title: 'Que a fé seja a luz que ilumina novos caminhos.', description: 'Que a gratidão pelas pequenas bênçãos transforme este Natal em um momento de paz e renovação.', active: true },
     { id: 'natal-4', eyebrow: 'ALEGRIA EM FAMÍLIA', title: 'Que nunca faltem motivos para reunir quem faz bem.', description: 'São os gestos simples, os abraços sinceros e a união que tornam esta época inesquecível.', active: true },
     { id: 'natal-5', eyebrow: 'TEMPO DE RENOVAR', title: 'Natal é tempo de espalhar bondade e recomeçar.', description: 'Que a mensagem de amor desta data permaneça viva em nossas atitudes durante todo o ano.', active: true },
+    { id: 'natal-6', eyebrow: 'O NASCIMENTO DE JESUS', title: 'Que o Menino Jesus renasça em nossos corações e ilumine cada família com amor e esperança.', description: 'No presépio simples de Belém nasceu a maior mensagem de amor. Que Jesus seja presença viva em nossos lares, guiando nossos passos na fé, na paz e na união.', active: true },
   ];
   const DEFAULT_NEWYEAR_MESSAGES = [
     { id: 'ano-novo-1', eyebrow: 'NOVOS SONHOS', title: 'Que o novo ano traga coragem para realizar novos sonhos.', description: 'Que cada dia seja uma oportunidade de recomeçar com fé, esperança e determinação.', active: true },
@@ -1241,7 +1242,7 @@ const AdminPanel = () => {
     const saved = savedThemes[id];
     return {
       enabled: saved ? Boolean(saved.enabled) : id === 'christmas' || id === 'newyear',
-      slides: saved?.slides?.length ? saved.slides : defaultSlidesForTheme(id),
+      slides: saved?.slides?.length ? (id === 'christmas' && !saved.slides.some((slide: any) => slide.id === 'natal-6') ? [...saved.slides, DEFAULT_CHRISTMAS_MESSAGES[5]] : saved.slides) : defaultSlidesForTheme(id),
     };
   };
   const updateTheme = (id: string, updates: any) => {
@@ -1252,7 +1253,7 @@ const AdminPanel = () => {
         def.id,
         existingThemes[def.id] ? {
           ...existingThemes[def.id],
-          slides: existingThemes[def.id].slides?.length ? existingThemes[def.id].slides : defaultSlidesForTheme(def.id),
+          slides: existingThemes[def.id].slides?.length ? (def.id === 'christmas' && !existingThemes[def.id].slides.some((slide: any) => slide.id === 'natal-6') ? [...existingThemes[def.id].slides, DEFAULT_CHRISTMAS_MESSAGES[5]] : existingThemes[def.id].slides) : defaultSlidesForTheme(def.id),
         } : {
           enabled: def.id === 'christmas' || def.id === 'newyear',
           slides: defaultSlidesForTheme(def.id),
