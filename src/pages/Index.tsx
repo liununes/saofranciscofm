@@ -1,7 +1,6 @@
 import { useRadio } from '@/contexts/RadioContext';
-import RadioHeader from '@/components/radio/RadioHeader';
-import RadioPlayer from '@/components/radio/RadioPlayer';
 import ImageSlider from '@/components/radio/ImageSlider';
+import RadioPublicTopbar from '@/components/radio/RadioPublicTopbar';
 import RecentSongs from '@/components/radio/RecentSongs';
 import NewsSection from '@/components/radio/NewsSection';
 import WhatsAppButton from '@/components/radio/WhatsAppButton';
@@ -67,10 +66,7 @@ const Index = () => {
 
   return (
     <div className="radio-page min-h-screen" style={bgStyle}>
-      <div className="radio-sticky-shell">
-        {config.visibilidade_player && <div id="programacao"><RadioPlayer /></div>}
-        <RadioHeader />
-      </div>
+      <RadioPublicTopbar />
 
       {/* Google Ads - Topo */}
       {config.ads_topo_ativo && config.ads_topo_codigo && (
