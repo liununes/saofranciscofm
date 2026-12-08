@@ -617,3 +617,64 @@ body { background:hsl(var(--radio-canvas)); }
     justify-content: flex-end;
   }
 }
+
+/* Ajuste definitivo: player e navegação com cores sólidas, sem contornos */
+.radio-header,
+.radio-header.gradient-primary {
+  background: hsl(var(--radio-blue)) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.radio-player,
+.radio-player.gradient-hero {
+  background: hsl(var(--radio-navy)) !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.radio-player::before,
+.radio-player::after {
+  content: none !important;
+  display: none !important;
+}
+.radio-player__panel {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.radio-player__panel *,
+.radio-player__social a,
+.radio-player a[href^="tel:"] {
+  outline: 0;
+}
+.radio-player__social a,
+.radio-player a[href^="tel:"] {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+.radio-player__panel > button:first-of-type,
+.radio-player button.gradient-secondary {
+  background: hsl(var(--radio-gold)) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.radio-player__panel > button:first-of-type:hover {
+  box-shadow: none !important;
+}
+.radio-header nav a,
+.radio-header button {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.radio-header nav.md\\:hidden {
+  border: 0 !important;
+}
