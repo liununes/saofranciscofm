@@ -10,6 +10,14 @@ const DEFAULT_CHRISTMAS_MESSAGES = [
   { id: 'natal-5', eyebrow: 'TEMPO DE RENOVAR', title: 'Natal é tempo de espalhar bondade e recomeçar.', description: 'Que a mensagem de amor desta data permaneça viva em nossas atitudes durante todo o ano.' },
   { id: 'natal-6', eyebrow: 'O NASCIMENTO DE JESUS', title: 'Que o Menino Jesus renasça em nossos corações e ilumine cada família com amor e esperança.', description: 'No presépio simples de Belém nasceu a maior mensagem de amor. Que Jesus seja presença viva em nossos lares, guiando nossos passos na fé, na paz e na união.' },
 ];
+const DEFAULT_RADIO_MESSAGES = [
+  { id: 'radio-1', eyebrow: 'A SUA COMPANHIA', title: 'Tem sempre um bom motivo para ficar na sintonia da São Francisco.', description: 'No trabalho, em casa ou pelo caminho, a Rádio São Francisco FM acompanha você com música, informação e alegria.' },
+  { id: 'radio-2', eyebrow: 'MÚSICA QUE APROXIMA', title: 'A trilha sonora dos seus melhores momentos está aqui.', description: 'De uma canção especial a uma lembrança inesquecível, a música tem o poder de aproximar pessoas e tocar corações.' },
+  { id: 'radio-3', eyebrow: 'INFORMAÇÃO E CREDIBILIDADE', title: 'Informação que chega até você, com a atenção que a comunidade merece.', description: 'Acompanhar os acontecimentos é fazer parte da vida da nossa cidade. Informação, prestação de serviço e compromisso com o ouvinte.' },
+  { id: 'radio-4', eyebrow: 'PERTINHO DE VOCÊ', title: 'Uma rádio feita de vozes, histórias e pessoas.', description: 'A Rádio São Francisco valoriza a comunidade, abre espaço para boas conversas e mantém viva a conexão com quem nos acompanha.' },
+  { id: 'radio-5', eyebrow: 'SINTONIA COM A ALEGRIA', title: 'Ligue o rádio, aumente o sorriso e aproveite o momento.', description: 'Tem música para todos os gostos, companhia para todos os dias e uma programação pensada para estar ao seu lado.' },
+  { id: 'radio-6', eyebrow: 'RÁDIO SÃO FRANCISCO FM 106,3', title: 'Nossa frequência é estar cada vez mais perto de você.', description: 'Obrigado por fazer parte da nossa história. É por você e para você que seguimos no ar, todos os dias.' },
+];
 const DEFAULT_NEWYEAR_MESSAGES = [
   { id: 'ano-novo-1', eyebrow: 'NOVOS SONHOS', title: 'Que o novo ano traga coragem para realizar novos sonhos.', description: 'Que cada dia seja uma oportunidade de recomeçar com fé, esperança e determinação.' },
   { id: 'ano-novo-2', eyebrow: 'NOVAS CONQUISTAS', title: 'Um novo ciclo começa com a força de acreditar.', description: 'Que os desafios se transformem em aprendizado e cada conquista seja motivo de gratidão.' },
@@ -27,7 +35,7 @@ const ImageSlider = () => {
   const enabledThemes = Object.entries(seasonalThemes)
     .filter(([, theme]: [string, any]) => theme?.enabled === true)
     .flatMap(([themeId, theme]: [string, any]) => {
-      const defaults = themeId === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES : themeId === 'newyear' ? DEFAULT_NEWYEAR_MESSAGES : [];
+      const defaults = themeId === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES : themeId === 'newyear' ? DEFAULT_NEWYEAR_MESSAGES : themeId === 'radio' ? DEFAULT_RADIO_MESSAGES : [];
       return (Array.isArray(theme.slides) ? theme.slides : [])
         .filter((slide: any) => slide.active !== false && (slide.title || slide.description || slide.eyebrow))
         .map((slide: any, index: number) => {
@@ -87,6 +95,7 @@ const ImageSlider = () => {
     autumn: 'OUTONO',
     winter: 'INVERNO',
     spring: 'PRIMAVERA',
+    radio: 'RÁDIO SÃO FRANCISCO',
   };
   const themeTitle = themeTitles[season] || active.title || 'RÁDIO SÃO FRANCISCO';
 
@@ -153,6 +162,7 @@ const ImageSlider = () => {
                 autumn: ['🍂', '🍁', '🌳', '🧣', '🍃'],
                 winter: ['⛄', '❄️', '🧤', '☕', '🏔️'],
                 spring: ['🌷', '🌻', '🦋', '🌸', '🌼'],
+                radio: ['📻', '🎙️', '🎧', '🎶', '📡', '🎵'],
               };
               return illustrations[season]?.[slideIndex % illustrations[season].length] || '✨';
             })()}
