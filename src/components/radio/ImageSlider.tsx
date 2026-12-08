@@ -2,14 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Radio, Headphones } from 'lucide-react';
 import { useRadio } from '@/contexts/RadioContext';
 
-const THEME_LABELS: Record<string, string> = {
-  christmas: 'NATAL',
-  summer: 'VERÃO',
-  autumn: 'OUTONO',
-  winter: 'INVERNO',
-  spring: 'PRIMAVERA',
-};
-
 const DEFAULT_CHRISTMAS_MESSAGES = [
   { id: 'natal-1', eyebrow: 'MENSAGEM DE NATAL', title: 'Que o Natal ilumine cada coração.', description: 'Que a paz, a esperança e o amor estejam presentes em todos os lares.', accent: 'Rádio São Francisco FM — 106,3' },
   { id: 'natal-2', eyebrow: 'TEMPO DE UNIÃO', title: 'O melhor presente é estar perto.', description: 'Neste Natal, que não faltem motivos para agradecer, sorrir e compartilhar.', accent: 'Uma rádio, muitas histórias.' },
@@ -77,14 +69,13 @@ const ImageSlider = () => {
     <section className={`radio-promo-slider radio-promo-slider--${season}`} aria-label="Mensagens especiais da Rádio São Francisco">
       <div className="radio-promo-slider__art" aria-hidden="true"><span className="radio-promo-slider__orb radio-promo-slider__orb--one" /><span className="radio-promo-slider__orb radio-promo-slider__orb--two" /><span className="radio-promo-slider__soundwave" /></div>
       <div className="radio-promo-slider__content" key={active.id}>
-        <div className="radio-promo-slider__eyebrow"><span className="radio-promo-slider__live-dot" />{active.eyebrow || `RÁDIO SÃO FRANCISCO • ${THEME_LABELS[season] || 'NO AR'}`}</div>
+        <div className="radio-promo-slider__eyebrow"><span className="radio-promo-slider__live-dot" />{active.eyebrow || 'RÁDIO SÃO FRANCISCO • 106,3 FM'}</div>
         <div className="radio-promo-slider__brand"><Radio size={17} strokeWidth={2.5} /> RÁDIO SÃO FRANCISCO <span>106,3 FM</span></div>
         <h2>{active.title}</h2>
         {active.description && <p>{active.description}</p>}
         <div className="radio-promo-slider__signature"><Headphones size={16} /> {active.accent || 'Sintonize 106,3 FM'}</div>
       </div>
       <div className="radio-promo-slider__frequency" aria-hidden="true">106,3</div>
-      <div className="radio-promo-slider__season-label" aria-hidden="true">{THEME_LABELS[season] || 'ESPECIAL'}</div>
       {items.length > 1 && <>
         <button onClick={() => move(-1)} aria-label="Mensagem anterior" className="radio-promo-slider__arrow radio-promo-slider__arrow--prev"><ChevronLeft /></button>
         <button onClick={() => move(1)} aria-label="Próxima mensagem" className="radio-promo-slider__arrow radio-promo-slider__arrow--next"><ChevronRight /></button>
