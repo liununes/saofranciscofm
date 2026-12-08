@@ -2,40 +2,49 @@ import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Radio, Headphones } from 'lucide-react';
 import { useRadio } from '@/contexts/RadioContext';
 
-const SEASON_LABELS: Record<string, string> = {
-  summer: 'VERÃO', autumn: 'OUTONO', winter: 'INVERNO', spring: 'PRIMAVERA',
+const THEME_LABELS: Record<string, string> = {
+  christmas: 'NATAL',
+  summer: 'VERÃO',
+  autumn: 'OUTONO',
+  winter: 'INVERNO',
+  spring: 'PRIMAVERA',
 };
 
 const DEFAULT_CHRISTMAS_MESSAGES = [
-  { title: 'Que o Natal ilumine cada coração.', description: 'Que a paz, a esperança e o amor estejam presentes em todos os lares.', accent: 'Rádio São Francisco FM — 106,3' },
-  { title: 'O melhor presente é estar perto.', description: 'Neste Natal, que não faltem motivos para agradecer, sorrir e compartilhar.', accent: 'Uma rádio, muitas histórias.' },
-  { title: 'Que a esperança renasça em cada família.', description: 'A Rádio São Francisco deseja um Natal de união, carinho e momentos especiais.', accent: 'Sintonize 106,3 FM' },
-  { title: 'Natal é tempo de renovar a fé e a esperança.', description: 'Que a alegria desta época acompanhe você hoje e durante todo o novo ano.', accent: 'Rádio São Francisco — sempre com você' },
-  { title: 'Espalhe amor. Compartilhe bons momentos.', description: 'Que a magia do Natal transforme pequenos gestos em grandes lembranças.', accent: 'Feliz Natal, Itambacuri!' },
+  { id: 'natal-1', eyebrow: 'MENSAGEM DE NATAL', title: 'Que o Natal ilumine cada coração.', description: 'Que a paz, a esperança e o amor estejam presentes em todos os lares.', accent: 'Rádio São Francisco FM — 106,3' },
+  { id: 'natal-2', eyebrow: 'TEMPO DE UNIÃO', title: 'O melhor presente é estar perto.', description: 'Neste Natal, que não faltem motivos para agradecer, sorrir e compartilhar.', accent: 'Uma rádio, muitas histórias.' },
+  { id: 'natal-3', eyebrow: 'ESPERANÇA', title: 'Que a esperança renasça em cada família.', description: 'Que a união e o carinho façam morada em todos os lares.', accent: 'Sintonize 106,3 FM' },
+  { id: 'natal-4', eyebrow: 'MENSAGEM ESPECIAL', title: 'Natal é tempo de renovar a fé.', description: 'Que a alegria desta época acompanhe você hoje e durante todo o novo ano.', accent: 'Rádio São Francisco — sempre com você' },
+  { id: 'natal-5', eyebrow: 'FELIZ NATAL', title: 'Espalhe amor. Compartilhe bons momentos.', description: 'Que pequenos gestos se transformem em grandes lembranças.', accent: 'Feliz Natal, Itambacuri!' },
 ];
-
-function getCurrentSeason(date = new Date()) {
-  const month = date.getMonth();
-  const day = date.getDate();
-  if ((month === 11 && day >= 21) || month === 0 || month === 1 || (month === 2 && day < 20)) return 'summer';
-  if ((month === 2 && day >= 20) || month === 3 || month === 4 || (month === 5 && day < 21)) return 'autumn';
-  if ((month === 5 && day >= 21) || month === 6 || month === 7 || (month === 8 && day < 22)) return 'winter';
-  return 'spring';
-}
 
 const ImageSlider = () => {
   const { config } = useRadio();
   const [currentIndex, setCurrentIndex] = useState(0);
   const visual = config.visual_config || ({} as any);
-  const configuredSeason = visual.seasonalTheme || 'auto';
-  const season = configuredSeason === 'auto' ? getCurrentSeason() : configuredSeason;
-  const textSlides = Array.isArray(visual.promoTextSlides) ? visual.promoTextSlides : [];
-  const messages = textSlides.length ? textSlides.filter((slide: any) => slide.active !== false && (slide.title || slide.description)) : DEFAULT_CHRISTMAS_MESSAGES;
+  const seasonalThemes = visual.seasonalThemes || {};
+  const legacyChristmasSlides = Array.isArray(visual.promoTextSlides) ? visual.promoTextSlides : [];
+  const enabledThemes = Object.entries(seasonalThemes)
+    .filter(([, theme]: [string, any]) => theme?.enabled === true)
+    .flatMap(([themeId, theme]: [string, any]) =>
+      (Array.isArray(theme.slides) ? theme.slides : [])
+        .filter((slide: any) => slide.active !== false && (slide.title || slide.description))
+        .map((slide: any, index: number) => ({ ...slide, season: themeId, id: slide.id || `${themeId}-${index}` })),
+    );
+  const hasSeasonalConfig = Object.keys(seasonalThemes).length > 0;
+  const legacyMessages = !hasSeasonalConfig && legacyChristmasSlides.length
+    ? legacyChristmasSlides.filter((slide: any) => slide.active !== false && (slide.title || slide.description))
+      .map((slide: any, index: number) => ({ ...slide, season: 'christmas', id: slide.id || `legacy-${index}` }))
+    : [];
+  const defaultChristmas = !hasSeasonalConfig && legacyChristmasSlides.length === 0
+    ? DEFAULT_CHRISTMAS_MESSAGES.map(slide => ({ ...slide, season: 'christmas' }))
+    : [];
+  const messages = [...enabledThemes, ...legacyMessages, ...defaultChristmas];
   const imageSlides = (config.slide_imagens || []).filter(slide => slide.imagem).sort((a, b) => a.ordem - b.ordem);
   const items = useMemo(() => [
     ...imageSlides.map(slide => ({ type: 'image' as const, id: slide.id, image: slide.imagem })),
-    ...messages.map((slide: any, index: number) => ({ type: 'text' as const, id: slide.id || `message-${index}`, ...slide })),
-  ], [config.slide_imagens, messages]);
+    ...messages.map((slide: any) => ({ type: 'text' as const, ...slide })),
+  ], [config.slide_imagens, visual.seasonalThemes, visual.promoTextSlides]);
   const active = items.length ? items[currentIndex % items.length] : null;
 
   useEffect(() => {
@@ -66,14 +75,14 @@ const ImageSlider = () => {
     <section className={`radio-promo-slider radio-promo-slider--${season}`} aria-label="Mensagens especiais da Rádio São Francisco">
       <div className="radio-promo-slider__art" aria-hidden="true"><span className="radio-promo-slider__orb radio-promo-slider__orb--one" /><span className="radio-promo-slider__orb radio-promo-slider__orb--two" /><span className="radio-promo-slider__soundwave" /></div>
       <div className="radio-promo-slider__content" key={active.id}>
-        <div className="radio-promo-slider__eyebrow"><span className="radio-promo-slider__live-dot" />{active.eyebrow || (season === 'holiday' ? 'MENSAGEM DE NATAL' : `RÁDIO SÃO FRANCISCO • ${SEASON_LABELS[season] || 'NO AR'}`)}</div>
+        <div className="radio-promo-slider__eyebrow"><span className="radio-promo-slider__live-dot" />{active.eyebrow || `RÁDIO SÃO FRANCISCO • ${THEME_LABELS[season] || 'NO AR'}`}</div>
         <div className="radio-promo-slider__brand"><Radio size={17} strokeWidth={2.5} /> RÁDIO SÃO FRANCISCO <span>106,3 FM</span></div>
         <h2>{active.title}</h2>
         {active.description && <p>{active.description}</p>}
         <div className="radio-promo-slider__signature"><Headphones size={16} /> {active.accent || 'Sintonize 106,3 FM'}</div>
       </div>
       <div className="radio-promo-slider__frequency" aria-hidden="true">106,3</div>
-      <div className="radio-promo-slider__season-label" aria-hidden="true">{season === 'holiday' ? 'NATAL' : (SEASON_LABELS[season] || 'ESPECIAL')}</div>
+      <div className="radio-promo-slider__season-label" aria-hidden="true">{THEME_LABELS[season] || 'ESPECIAL'}</div>
       {items.length > 1 && <>
         <button onClick={() => move(-1)} aria-label="Mensagem anterior" className="radio-promo-slider__arrow radio-promo-slider__arrow--prev"><ChevronLeft /></button>
         <button onClick={() => move(1)} aria-label="Próxima mensagem" className="radio-promo-slider__arrow radio-promo-slider__arrow--next"><ChevronRight /></button>
