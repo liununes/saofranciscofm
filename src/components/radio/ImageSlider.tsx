@@ -40,7 +40,7 @@ const ImageSlider = () => {
     ? DEFAULT_CHRISTMAS_MESSAGES.map(slide => ({ ...slide, season: 'christmas' }))
     : [];
   const messages = [...enabledThemes, ...legacyMessages, ...defaultChristmas];
-  const imageSlides = (config.slide_imagens || []).filter(slide => slide.imagem).sort((a, b) => a.ordem - b.ordem);
+  const imageSlides = (config.slide_imagens || []).filter(slide => slide.imagem && slide.ativo !== false).sort((a, b) => a.ordem - b.ordem);
   const items = useMemo(() => [
     ...imageSlides.map(slide => ({ type: 'image' as const, id: slide.id, image: slide.imagem })),
     ...messages.map((slide: any) => ({ type: 'text' as const, ...slide })),
