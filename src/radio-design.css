@@ -237,3 +237,11 @@ body { background:hsl(var(--radio-canvas)); }
 .radio-public-effects--christmas-radio .radio-modern-scene{opacity:.75}
 @media(max-width:767px){.radio-christmas-lights i{width:7px;height:11px}.radio-frequency{width:190px}.radio-spectrum{gap:2px;opacity:.48}.radio-spectrum i{width:3px}}
 @media(prefers-reduced-motion:reduce){.radio-public-effects--christmas .radio-christmas-snow,.radio-public-effects--christmas .radio-christmas-star,.radio-public-effects--christmas .radio-christmas-lights i,.radio-public-effects--radio .radio-frequency,.radio-public-effects--radio .radio-spectrum i,.radio-public-effects--radio .radio-signal-line{animation:none!important}.radio-public-effects--christmas .radio-christmas-snow{top:var(--rest-y,12vh)!important}}
+
+.radio-frequency{border-color:var(--effect-primary,#168de8);box-shadow:0 0 0 18px color-mix(in srgb,var(--effect-primary,#168de8) 8%,transparent),0 0 0 38px color-mix(in srgb,var(--effect-primary,#168de8) 6%,transparent),0 0 0 62px color-mix(in srgb,var(--effect-primary,#168de8) 4%,transparent)}
+.radio-frequency:before{border-color:color-mix(in srgb,var(--effect-primary,#168de8) 65%,transparent)}
+.radio-frequency:after{border-color:var(--effect-accent,#ffc94b)}
+.radio-frequency--right{border-color:var(--effect-accent,#ffc94b)}
+.radio-spectrum i{background:linear-gradient(180deg,var(--effect-accent,#ffc94b),#ffb72d 55%,var(--effect-primary,#168de8))}
+.radio-spectrum i:nth-child(3n){background:linear-gradient(180deg,#8de5ff,var(--effect-primary,#168de8))}
+.radio-signal-line{background:linear-gradient(90deg,transparent,var(--effect-primary,#168de8) 20%,var(--effect-accent,#ffc94b) 50%,var(--effect-primary,#168de8) 80%,transparent)}
