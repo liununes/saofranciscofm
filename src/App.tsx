@@ -13,6 +13,7 @@ import NoticiaDetalhe from "./pages/NoticiaDetalhe";
 import Sobre from "./pages/Sobre";
 import Programacao from "./pages/Programacao";
 import NotFound from "./pages/NotFound";
+import PublicSiteEffects from "./components/radio/PublicSiteEffects";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ const App = () => (
           <Sonner />
           <BrowserRouter>
             <AnalyticsTracker />
+            <PublicSiteEffects />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/sobre" element={<Sobre />} />
