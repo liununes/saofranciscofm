@@ -573,3 +573,47 @@ body { background:hsl(var(--radio-canvas)); }
   .radio-header__inner { min-height: 56px; }
   .radio-header__brand img { max-height: 38px; }
 }
+
+
+/* Faixa superior reúne identidade, player, contato e redes; menu fica independente */
+.radio-player-fixed .radio-player__inner > .flex {
+  align-items: center;
+  justify-content: space-between;
+  max-width: 100%;
+}
+.radio-player-fixed .radio-player__social {
+  gap: .4rem;
+}
+.radio-player-fixed .radio-player__social a {
+  width: 2.55rem;
+  height: 2.55rem;
+}
+.radio-header .radio-header__inner {
+  justify-content: center;
+}
+.radio-header nav {
+  justify-content: center;
+}
+@media (max-width: 767px) {
+  .radio-player-fixed .radio-player__inner > .flex {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: .4rem;
+  }
+  .radio-player-fixed .radio-player__social {
+    gap: .25rem;
+  }
+  .radio-player-fixed .radio-player__social a {
+    width: 2rem;
+    height: 2rem;
+    border-radius: .6rem;
+  }
+  .radio-player-fixed .radio-player__social svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .radio-header .radio-header__inner {
+    min-height: 48px;
+    justify-content: flex-end;
+  }
+}
