@@ -17,16 +17,18 @@ const WorldMap = () => {
   const mapInstanceRef = useRef<L.Map | null>(null);
 
   useEffect(() => {
-    fetch('https://ipapi.co/json/')
-      .then(r => r.json())
-      .then(data => {
-        if (data.latitude && data.longitude) {
-          setGeo({ lat: data.latitude, lon: data.longitude, city: data.city, country: data.country_name });
-        } else {
-          setError(true);
-        }
-      })
-      .catch(() => setError(true));
+    if (!navigator.geolocation) {
+      setError(true);
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      position => setGeo({
+        lat: position.coords.latitude,
+        lon: position.coords.longitude,
+      }),
+      () => setError(true),
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 },
+    );
   }, []);
 
   useEffect(() => {
@@ -78,7 +80,7 @@ const WorldMap = () => {
       <div className="relative flex-1 min-h-[250px] rounded-xl overflow-hidden bg-muted">
         {error ? (
           <div className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
-            Localização indisponível
+            Permita a localização no navegador para visualizar o mapa
           </div>
         ) : !geo ? (
           <div className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground animate-pulse">
