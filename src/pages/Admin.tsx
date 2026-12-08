@@ -1203,16 +1203,26 @@ const AdminPanel = () => {
   };
   const updateTheme = (id: string, updates: any) => {
     const current = getTheme(id);
-    setRc((prev: any) => ({
-      ...prev,
-      visual_config: {
-        ...(prev.visual_config || {}),
-        seasonalThemes: {
-          ...(prev.visual_config?.seasonalThemes || {}),
-          [id]: { ...current, ...updates },
+    setRc((prev: any) => {
+      const existingThemes = prev.visual_config?.seasonalThemes || {};
+      const initializedThemes = Object.fromEntries(THEME_DEFINITIONS.map(def => [
+        def.id,
+        existingThemes[def.id] || {
+          enabled: def.id === 'christmas',
+          slides: def.id === 'christmas' ? DEFAULT_CHRISTMAS_MESSAGES : [],
         },
-      },
-    }));
+      ]));
+      return {
+        ...prev,
+        visual_config: {
+          ...(prev.visual_config || {}),
+          seasonalThemes: {
+            ...initializedThemes,
+            [id]: { ...current, ...updates },
+          },
+        },
+      };
+    });
   };
   const updateThemeSlides = (id: string, next: any[]) => updateTheme(id, { slides: next });
   const addThemeSlide = (id: string) => {
