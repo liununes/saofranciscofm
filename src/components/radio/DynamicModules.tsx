@@ -37,8 +37,8 @@ const FeaturedNewsModule = () => {
             <Star className="w-4 h-4 text-secondary" />
             <span className="text-xs font-bold uppercase tracking-wider text-secondary">Destaque</span>
           </div>
-          <h3 className="font-display font-bold text-lg text-foreground mb-2 line-clamp-2">{destaque.titulo}</h3>
-          <p className="text-sm text-muted-foreground line-clamp-2 mb-4">{destaque.resumo}</p>
+          <h3 className="font-display font-bold text-lg text-foreground mb-2 break-words">{destaque.titulo}</h3>
+          <p className="text-sm text-muted-foreground whitespace-pre-line break-words mb-4">{destaque.resumo}</p>
           <Button onClick={openNoticia} variant="outline" size="sm" className="gap-1">
             <Newspaper className="w-3.5 h-3.5" /> Ler matéria completa
           </Button>
