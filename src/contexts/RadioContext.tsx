@@ -33,6 +33,7 @@ export interface SlideImagem {
   id: string;
   imagem: string;
   ordem: number;
+  ativo: boolean;
 }
 
 export interface SocialLink {
@@ -314,7 +315,7 @@ export const RadioProvider = ({ children }: { children: ReactNode }) => {
           tipo: (p.tipo === 'premium' ? 'premium' : 'normal') as 'normal' | 'premium',
           posicao: p.posicao || 'rodape',
         })),
-        slide_imagens: slides === null ? prev.slide_imagens : (slides || []).map(s => ({ id: s.id, imagem: s.imagem_url, ordem: s.ordem })),
+        slide_imagens: slides === null ? prev.slide_imagens : (slides || []).map(s => ({ id: s.id, imagem: s.imagem_url, ordem: s.ordem, ativo: s.ativo ?? true })),
         social_links: socialLinks === null ? prev.social_links : (socialLinks || []).map(s => ({ id: s.id, nome: s.nome, url: s.url, icone: s.icone, ordem: s.ordem, ativo: s.ativo })),
         promocoes: promocoes === null ? prev.promocoes : (promocoes || []).map((p: any) => ({
           id: p.id,
