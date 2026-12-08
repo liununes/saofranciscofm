@@ -145,8 +145,8 @@ const NewsSection = () => {
                   <div className="flex gap-4">
                     {n.imagem && <img src={n.imagem} alt={n.titulo} className="w-24 h-20 rounded-xl object-cover flex-shrink-0" />}
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-display font-semibold text-base text-foreground group-hover:text-primary transition-colors mb-1.5 line-clamp-2">{n.titulo}</h3>
-                      <p className="text-sm text-muted-foreground line-clamp-2">{n.resumo}</p>
+                      <h3 className="font-display font-semibold text-base text-foreground group-hover:text-primary transition-colors mb-1.5">{n.titulo}</h3>
+                      <p className="text-sm text-muted-foreground">{n.resumo}</p>
                       {n.created_at && <p className="text-xs text-muted-foreground mt-1">{formatDate(n.created_at)}</p>}
                       {n.fonte && <p className="text-[11px] text-muted-foreground mt-1">Fonte: {n.fonte}</p>}
                       <span className="inline-flex items-center gap-1 text-sm text-primary font-medium mt-2 group-hover:gap-2 transition-all">
