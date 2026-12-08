@@ -8,6 +8,7 @@ const DEFAULT_CHRISTMAS_MESSAGES = [
   { id: 'natal-3', eyebrow: 'FÉ E GRATIDÃO', title: 'Que a fé seja a luz que ilumina novos caminhos.', description: 'Que a gratidão pelas pequenas bênçãos transforme este Natal em um momento de paz e renovação.' },
   { id: 'natal-4', eyebrow: 'ALEGRIA EM FAMÍLIA', title: 'Que nunca faltem motivos para reunir quem faz bem.', description: 'São os gestos simples, os abraços sinceros e a união que tornam esta época inesquecível.' },
   { id: 'natal-5', eyebrow: 'TEMPO DE RENOVAR', title: 'Natal é tempo de espalhar bondade e recomeçar.', description: 'Que a mensagem de amor desta data permaneça viva em nossas atitudes durante todo o ano.' },
+  { id: 'natal-6', eyebrow: 'O NASCIMENTO DE JESUS', title: 'Que o Menino Jesus renasça em nossos corações e ilumine cada família com amor e esperança.', description: 'No presépio simples de Belém nasceu a maior mensagem de amor. Que Jesus seja presença viva em nossos lares, guiando nossos passos na fé, na paz e na união.' },
 ];
 const DEFAULT_NEWYEAR_MESSAGES = [
   { id: 'ano-novo-1', eyebrow: 'NOVOS SONHOS', title: 'Que o novo ano traga coragem para realizar novos sonhos.', description: 'Que cada dia seja uma oportunidade de recomeçar com fé, esperança e determinação.' },
@@ -102,7 +103,7 @@ const ImageSlider = () => {
               const seasonSlides = messages.filter((slide: any) => slide.season === season);
               const slideIndex = Math.max(0, seasonSlides.findIndex((slide: any) => slide.id === active.id));
               const illustrations: Record<string, string[]> = {
-                christmas: ['🎅', '🎄', '🎁', '🔔', '🎀'],
+                christmas: ['🎅', '🎄', '🎁', '🔔', '🎀', '👶'],
                 newyear: ['🎆', '🥂', '🎇', '✨', '🎊'],
                 summer: ['☀️', '🏖️', '🌴', '🍉', '🌊'],
                 autumn: ['🍂', '🍁', '🌳', '🧣', '🍃'],
