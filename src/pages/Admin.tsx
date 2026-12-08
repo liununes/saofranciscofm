@@ -253,6 +253,7 @@ const AdminPanel = () => {
       logo_tamanho: rc.logo_tamanho,
       patrocinador_alinhamento: rc.patrocinador_alinhamento,
       tema: rc.tema,
+      visual_config: rc.visual_config || { enabled: true, style: 'ice', quantity: 14, speed: 18, size: 16, intensity: 75, radio_details: true },
       musica_atual: rc.musica_atual,
       whatsapp_numero: rc.whatsapp_numero,
       whatsapp_mensagem: rc.whatsapp_mensagem,
@@ -1232,6 +1233,23 @@ const AdminPanel = () => {
                 <SelectItem value="moderno">Moderno</SelectItem>
               </SelectContent>
             </Select>
+          </div>
+          <div className="md:col-span-2 rounded-xl border border-border bg-muted/30 p-4 space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div><h3 className="font-semibold text-foreground">Efeitos visuais do site</h3><p className="text-sm text-muted-foreground">Personalize os detalhes natalinos e os elementos gráficos de rádio sem alterar a estrutura das páginas.</p></div>
+              <Switch checked={rc.visual_config?.enabled ?? true} onCheckedChange={v => setRc({ ...rc, visual_config: { ...(rc.visual_config || {}), enabled: v } })} />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><Label>Estilo das bolinhas</Label><Select value={rc.visual_config?.style || 'ice'} onValueChange={v => setRc({ ...rc, visual_config: { ...(rc.visual_config || {}), style: v } })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="ice">Gelo e vidro cristalino</SelectItem><SelectItem value="classic">Natal clássico</SelectItem><SelectItem value="gold">Dourado elegante</SelectItem><SelectItem value="blue">Azul cristal</SelectItem><SelectItem value="snow">Flocos de neve</SelectItem></SelectContent></Select></div>
+              <div className="flex items-center justify-between rounded-lg border border-border p-3"><div><Label>Elementos de rádio</Label><p className="text-xs text-muted-foreground">Ondas e sinais discretos nas páginas públicas</p></div><Switch checked={rc.visual_config?.radio_details ?? true} onCheckedChange={v => setRc({ ...rc, visual_config: { ...(rc.visual_config || {}), radio_details: v } })} /></div>
+              {[
+                { key: 'quantity', label: 'Quantidade de bolinhas', min: 4, max: 28, suffix: '', fallback: 14 },
+                { key: 'speed', label: 'Velocidade da queda', min: 8, max: 36, suffix: ' s', fallback: 18 },
+                { key: 'size', label: 'Tamanho das bolinhas', min: 8, max: 28, suffix: ' px', fallback: 16 },
+                { key: 'intensity', label: 'Intensidade / brilho', min: 20, max: 100, suffix: '%', fallback: 75 },
+              ].map(item => (<div key={item.key} className="space-y-2"><div className="flex items-center justify-between gap-2"><Label>{item.label}</Label><span className="text-sm font-semibold tabular-nums">{rc.visual_config?.[item.key] ?? item.fallback}{item.suffix}</span></div><input type="range" min={item.min} max={item.max} value={rc.visual_config?.[item.key] ?? item.fallback} onChange={e => setRc({ ...rc, visual_config: { ...(rc.visual_config || {}), [item.key]: Number(e.target.value) } })} className="w-full accent-primary" /></div>))}
+            </div>
+            <p className="text-xs text-muted-foreground">As configurações são aplicadas somente ao site público. O painel administrativo permanece limpo.</p>
           </div>
           <div>
             <Label>Alinhamento dos Patrocinadores</Label>
