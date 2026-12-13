@@ -269,7 +269,7 @@ const RadioPlayer = () => {
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? 'Pausar streaming' : 'Tocar streaming'}
-              className="flex-shrink-0 w-14 h-14 rounded-full gradient-secondary flex items-center justify-center hover:scale-105 transition-transform shadow-elevated"
+              className="flex-shrink-0 w-12 h-12 rounded-full gradient-secondary flex items-center justify-center hover:scale-105 transition-transform shadow-elevated"
             >
               {isPlaying ? <Pause className="w-6 h-6 text-secondary-foreground" /> : <Play className="w-6 h-6 text-secondary-foreground ml-0.5" />}
             </button>
@@ -312,7 +312,7 @@ const RadioPlayer = () => {
               <button type="button" onClick={toggleMute} aria-label={isMuted ? 'Ativar volume' : 'Silenciar streaming'} className="text-primary-foreground/70 hover:text-primary-foreground">
                 {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
               </button>
-              <Slider value={[isMuted ? 0 : volume]} onValueChange={handleVolume} max={100} step={1} aria-label="Volume" className="w-20" />
+              <Slider value={[isMuted ? 0 : volume]} onValueChange={handleVolume} max={100} step={1} aria-label="Volume" className="w-16" />
             </div>
           </div>
 
