@@ -83,7 +83,9 @@ function startTranscoder(source) {
   activeTranscoders.set(source, transcoder);
 
   ffmpeg.stdout.on('data', chunk => {
-    for (const response of clients) response.write(chunk);
+    for (const response of clients) {
+      if (!response.destroyed && !response.writableEnded) response.write(chunk);
+    }
   });
 
   ffmpeg.stderr.on('data', chunk => {
@@ -91,8 +93,13 @@ function startTranscoder(source) {
   });
 
   const cleanup = () => {
-    activeTranscoders.delete(source);
-    for (const response of clients) response.end();
+    // Um processo antigo não deve apagar do mapa um transcodificador mais novo.
+    if (activeTranscoders.get(source) === transcoder) {
+      activeTranscoders.delete(source);
+    }
+    for (const response of clients) {
+      if (!response.destroyed && !response.writableEnded) response.end();
+    }
     clients.clear();
   };
   ffmpeg.on('close', cleanup);
@@ -120,14 +127,24 @@ function serveStream(request, response) {
     Connection: 'keep-alive',
   });
 
+  let clientRemoved = false;
   const removeClient = () => {
+    if (clientRemoved) return;
+    clientRemoved = true;
     transcoder.clients.delete(response);
+
+    // IncomingMessage 'close' fires when the request has been fully received;
+    // for a GET request this is normally immediate, not when audio playback ends.
+    // Track the outgoing response socket instead, so FFmpeg stays alive while
+    // the browser is still consuming the audio stream.
     if (transcoder.clients.size === 0 && activeTranscoders.get(source) === transcoder) {
       transcoder.ffmpeg.kill('SIGTERM');
     }
   };
-  request.on('close', removeClient);
+
+  response.on('close', removeClient);
   response.on('error', removeClient);
+  request.on('aborted', removeClient);
 }
 
 function serveStatic(request, response) {
