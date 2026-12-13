@@ -229,9 +229,6 @@ const RadioPlayer = () => {
 
   const activeSocialLinks = config.social_links.filter(s => s.ativo && s.url);
   const logoSize = config.logo_tamanho || 80;
-  const logoPos = config.logo_posicao || 'left';
-  const extraPos = config.logo_extra_posicao || 'right';
-  const anyAbove = logoPos === 'above' || (config.logo_extra && extraPos === 'above');
 
   return (
     <section className="radio-player gradient-hero py-8">
