@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useCallback, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
 export interface Musica {
@@ -203,6 +203,9 @@ interface RadioContextType {
   currentPrograma: Programa | null;
   programas: Programa[];
   refreshData: () => Promise<void>;
+  fetchMoreNews: () => Promise<void>;
+  hasMoreNews: boolean;
+  loadingMoreNews: boolean;
   onlineCount: number;
   presenceData: any[];
   isListening: boolean;
@@ -219,13 +222,17 @@ export const RadioProvider = ({ children }: { children: ReactNode }) => {
   const [onlineCount, setOnlineCount] = useState(1);
   const [presenceData, setPresenceData] = useState<any[]>([]);
   const [isListening, setIsListening] = useState(false);
+  const [hasMoreNews, setHasMoreNews] = useState(false);
+  const [loadingMoreNews, setLoadingMoreNews] = useState(false);
+  const newsOffsetRef = useRef(0);
+  const newsLoadingRef = useRef(false);
 
   const fetchData = useCallback(async () => {
     try {
       const [rcRes, musicasRes, noticiasRes, patRes, slidesRes, progsRes, socialRes, promoRes] = await Promise.allSettled([
         supabase.from('radio_config').select('*').limit(1).single(),
         supabase.from('musicas_recentes').select('*').order('created_at', { ascending: false }).limit(10),
-        supabase.from('noticias').select('*').order('created_at', { ascending: false }),
+        supabase.from('noticias').select('*').order('created_at', { ascending: false }).range(0, 9),
         supabase.from('patrocinadores').select('*'),
         supabase.from('slide_imagens').select('*').order('ordem', { ascending: true }),
         supabase.from('programas').select('*, locutores(*)').eq('ativo', true),
@@ -236,6 +243,10 @@ export const RadioProvider = ({ children }: { children: ReactNode }) => {
       const rc = rcRes.status === 'fulfilled' && !rcRes.value.error ? rcRes.value.data : null;
       const musicas = musicasRes.status === 'fulfilled' && !musicasRes.value.error ? musicasRes.value.data : null;
       const noticias = noticiasRes.status === 'fulfilled' && !noticiasRes.value.error ? noticiasRes.value.data : null;
+      if (noticias !== null) {
+        newsOffsetRef.current = noticias.length;
+        setHasMoreNews(noticias.length === 10);
+      }
       const patrocinadores = patRes.status === 'fulfilled' && !patRes.value.error ? patRes.value.data : null;
       const slides = slidesRes.status === 'fulfilled' && !slidesRes.value.error ? slidesRes.value.data : null;
       const progs = progsRes.status === 'fulfilled' && !progsRes.value.error ? progsRes.value.data : null;
@@ -335,6 +346,46 @@ export const RadioProvider = ({ children }: { children: ReactNode }) => {
       console.error('fetchData error:', err);
     }
   }, []);
+
+  const fetchMoreNews = useCallback(async () => {
+    if (newsLoadingRef.current || !hasMoreNews) return;
+    newsLoadingRef.current = true;
+    setLoadingMoreNews(true);
+    try {
+      const start = newsOffsetRef.current;
+      const { data, error } = await supabase
+        .from('noticias')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .range(start, start + 9);
+
+      if (error) throw error;
+      const nextNews = (data || []).map(n => ({
+        id: n.id,
+        titulo: n.titulo,
+        resumo: n.resumo || '',
+        link_completo: n.link_completo || '',
+        imagem: n.imagem_url || '',
+        created_at: n.created_at,
+        updated_at: n.updated_at,
+        destaque: (n as any).destaque || false,
+        fonte: n.fonte || '',
+      }));
+
+      setConfig(prev => {
+        const existingIds = new Set(prev.noticias.map(n => n.id));
+        const uniqueNews = nextNews.filter(n => !existingIds.has(n.id));
+        newsOffsetRef.current = start + (data?.length || 0);
+        return { ...prev, noticias: [...prev.noticias, ...uniqueNews] };
+      });
+      setHasMoreNews((data?.length || 0) === 10);
+    } catch (error) {
+      console.error('Não foi possível carregar mais notícias:', error);
+    } finally {
+      newsLoadingRef.current = false;
+      setLoadingMoreNews(false);
+    }
+  }, [hasMoreNews]);
 
   const checkCurrentProgram = () => {
     const now = new Date();
@@ -452,6 +503,9 @@ export const RadioProvider = ({ children }: { children: ReactNode }) => {
       currentPrograma,
       programas,
       refreshData: fetchData,
+      fetchMoreNews,
+      hasMoreNews,
+      loadingMoreNews,
       onlineCount,
       presenceData,
       isListening,
