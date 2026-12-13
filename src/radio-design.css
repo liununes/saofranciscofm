@@ -1746,3 +1746,7 @@ body { background:hsl(var(--radio-canvas)); }
     height: 2.35rem;
   }
 }
+
+/* O espaçador é irmão do player fixo, não seu descendente. */
+.radio-player-spacer { height: 132px; }
+@media (max-width: 767px) { .radio-player-spacer { height: 120px; } }
