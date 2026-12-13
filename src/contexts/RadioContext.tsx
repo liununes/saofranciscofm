@@ -229,10 +229,11 @@ export const RadioProvider = ({ children }: { children: ReactNode }) => {
 
   const fetchData = useCallback(async () => {
     try {
+      const newsFetchLimit = Math.max(10, newsOffsetRef.current);
       const [rcRes, musicasRes, noticiasRes, patRes, slidesRes, progsRes, socialRes, promoRes] = await Promise.allSettled([
         supabase.from('radio_config').select('*').limit(1).single(),
         supabase.from('musicas_recentes').select('*').order('created_at', { ascending: false }).limit(10),
-        supabase.from('noticias').select('*').order('created_at', { ascending: false }).range(0, 9),
+        supabase.from('noticias').select('*').order('created_at', { ascending: false }).range(0, newsFetchLimit - 1),
         supabase.from('patrocinadores').select('*'),
         supabase.from('slide_imagens').select('*').order('ordem', { ascending: true }),
         supabase.from('programas').select('*, locutores(*)').eq('ativo', true),
@@ -245,7 +246,7 @@ export const RadioProvider = ({ children }: { children: ReactNode }) => {
       const noticias = noticiasRes.status === 'fulfilled' && !noticiasRes.value.error ? noticiasRes.value.data : null;
       if (noticias !== null) {
         newsOffsetRef.current = noticias.length;
-        setHasMoreNews(noticias.length === 10);
+        setHasMoreNews(noticias.length === newsFetchLimit);
       }
       const patrocinadores = patRes.status === 'fulfilled' && !patRes.value.error ? patRes.value.data : null;
       const slides = slidesRes.status === 'fulfilled' && !slidesRes.value.error ? slidesRes.value.data : null;
