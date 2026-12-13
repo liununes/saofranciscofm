@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Newspaper, ArrowRight } from 'lucide-react';
 import { useRadio } from '@/contexts/RadioContext';
@@ -16,7 +17,23 @@ const formatDateTime = (dateStr?: string) => {
 };
 
 const NewsSection = () => {
-  const { config } = useRadio();
+  const { config, fetchMoreNews, hasMoreNews, loadingMoreNews } = useRadio();
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const target = loadMoreRef.current;
+    if (!target || !hasMoreNews) return;
+
+    const observer = new IntersectionObserver(
+      entries => {
+        if (entries.some(entry => entry.isIntersecting)) void fetchMoreNews();
+      },
+      { rootMargin: '300px 0px' },
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [fetchMoreNews, hasMoreNews]);
 
   return (
     <section className="radio-section radio-news bg-card rounded-2xl p-6">
@@ -86,6 +103,20 @@ const NewsSection = () => {
           </p>
         )}
       </div>
+
+      {config.noticias.length > 0 && (
+        <div
+          ref={loadMoreRef}
+          className="py-5 text-center text-sm text-muted-foreground"
+          aria-live="polite"
+        >
+          {loadingMoreNews
+            ? 'Carregando mais notícias...'
+            : hasMoreNews
+              ? 'Role para ver mais notícias'
+              : 'Você chegou ao fim das notícias.'}
+        </div>
+      )}
     </section>
   );
 };
