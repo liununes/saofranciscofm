@@ -237,23 +237,12 @@ const RadioPlayer = () => {
     <section className="radio-player gradient-hero py-8">
       <audio ref={audioRef} preload="none" />
       <div className="radio-player__inner container mx-auto px-4">
-        {anyAbove && (
-          <div className="flex items-center justify-center gap-6 mb-4">
-            {config.logo_principal && logoPos === 'above' && (
-              <img src={config.logo_principal} alt={config.nome_radio} style={{ height: `${logoSize}px` }} className="object-contain drop-shadow-lg" />
-            )}
-            {config.logo_extra && extraPos === 'above' && (
-              <img src={config.logo_extra} alt="Logo Extra" style={{ height: `${logoSize}px` }} className="object-contain drop-shadow-lg" />
+        <div className="radio-player__layout">
+          <div className="radio-player__logo-slot radio-player__logo-slot--left">
+            {config.logo_principal && (
+              <img src={config.logo_principal} alt={config.nome_radio} style={{ height: `${logoSize}px` }} className="radio-player__side-logo object-contain drop-shadow-lg" />
             )}
           </div>
-        )}
-        <div className="flex flex-row items-center justify-center gap-6 max-w-4xl mx-auto">
-          {config.logo_principal && logoPos === 'left' && (
-            <img src={config.logo_principal} alt={config.nome_radio} style={{ height: `${logoSize}px` }} className="object-contain flex-shrink-0 drop-shadow-lg" />
-          )}
-          {config.logo_extra && extraPos === 'left' && (
-            <img src={config.logo_extra} alt="Logo Extra" style={{ height: `${logoSize}px` }} className="object-contain flex-shrink-0 drop-shadow-lg" />
-          )}
 
           <div className="radio-player__panel flex items-center gap-4 bg-primary-foreground/5 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-primary-foreground/10 flex-1 w-full max-w-xl">
             {isLive && config.locutor_imagem && (
@@ -330,13 +319,13 @@ const RadioPlayer = () => {
             </div>
           </div>
 
-          {config.logo_principal && logoPos === 'right' && (
-            <img src={config.logo_principal} alt={config.nome_radio} style={{ height: `${logoSize}px` }} className="object-contain flex-shrink-0 drop-shadow-lg" />
-          )}
-          {config.logo_extra && extraPos === 'right' && (
-            <img src={config.logo_extra} alt="Logo Extra" style={{ height: `${logoSize}px` }} className="object-contain flex-shrink-0 drop-shadow-lg" />
-          )}
+          <div className="radio-player__logo-slot radio-player__logo-slot--right">
+            {config.logo_extra && (
+              <img src={config.logo_extra} alt="Logo Extra" style={{ height: `${logoSize}px` }} className="radio-player__side-logo object-contain drop-shadow-lg" />
+            )}
+          </div>
 
+          <div className="radio-player__utilities">
           {config.visibilidade_telefone && config.telefone_contato && (
             <a href={`tel:${config.telefone_contato.replace(/\D/g, '')}`} className="flex items-center gap-2 bg-primary-foreground/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors flex-shrink-0">
               <Phone className="w-5 h-5 text-secondary" />
@@ -367,6 +356,7 @@ const RadioPlayer = () => {
               })}
             </div>
           )}
+          </div>
         </div>
       </div>
     </section>
